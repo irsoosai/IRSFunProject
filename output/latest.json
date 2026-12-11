@@ -11,12 +11,12 @@
     "fin_conditions": 0,
     "breadth": 1
   },
-  "factors_missing": 1,
+  "factors_missing": 0,
   "inputs": {
     "vix_term": 1.082989,
     "credit": 0.829827,
     "breadth": 0.300458,
     "spy": 705.289978,
-    "nfci": null
+    "nfci": -0.422
   }
 }
