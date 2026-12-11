@@ -1,0 +1,382 @@
+{
+  "kind": "weekly",
+  "asof": "2026-12-11",
+  "written_utc": "2026-12-11T23:40:29+00:00",
+  "code_commit": "1be76ed8c9030ad2cfd0d70b0a0fd741788296c0",
+  "params_version": "1.2.0",
+  "params_sha256": "9e627125f4eed7710f8b93465fa0f8c8f277b158720a2f7b8008f98b01ea71c6",
+  "params": {
+    "version": "1.2.0",
+    "created": "2026-12-11",
+    "note": "Adds layer 3: portfolio vol cap, ATR stops with cooldown, -12% kill switch with rule-based resume, trading costs, T-bill cash yield, MES margin reporting, weekly simulator. Regime and signals unchanged from 1.1.0.",
+    "account": {
+      "capital_usd": 100000,
+      "instruments": [
+        "SPY",
+        "QQQ",
+        "MES"
+      ],
+      "mes_proxy": "SPY",
+      "mes_multiplier_usd_per_spx_point": 5,
+      "spy_to_spx_ratio": 10,
+      "direction": "long_flat",
+      "mes_margin_per_contract_usd": 2767
+    },
+    "data": {
+      "start": "2006-01-01",
+      "yahoo_symbols": [
+        "SPY",
+        "QQQ",
+        "HYG",
+        "IEF",
+        "RSP"
+      ],
+      "cboe_symbols": [
+        "VIX",
+        "VIX3M"
+      ],
+      "fred_series": [
+        "NFCI",
+        "DTB3"
+      ],
+      "week_ends_on": "W-FRI",
+      "publication_lag_weeks": {
+        "NFCI": 1,
+        "DTB3": 0
+      },
+      "max_ffill_weeks": 2
+    },
+    "validation": {
+      "backtest_start": "2007-01-01",
+      "holdout_start": "2023-01-01",
+      "holdout_locked": true
+    },
+    "regime": {
+      "factors": {
+        "trend": {
+          "enabled": true,
+          "ma_weeks": 40,
+          "slope_lookback_weeks": 4
+        },
+        "vol_structure": {
+          "enabled": true,
+          "calm_below": 0.9,
+          "stress_above": 1.0
+        },
+        "credit": {
+          "enabled": true,
+          "roc_weeks": 13,
+          "bull_above": 0.0,
+          "bear_below": -0.02
+        },
+        "fin_conditions": {
+          "enabled": true,
+          "chg_weeks": 13,
+          "bear_level_above": 0.0,
+          "bear_chg_above": 0.15
+        },
+        "breadth": {
+          "enabled": true,
+          "ma_weeks": 26,
+          "bear_gap_below": -0.02
+        }
+      },
+      "buckets": {
+        "risk_on_min_score": 2,
+        "risk_off_max_score": -2
+      },
+      "exposure_cap": {
+        "risk_on": 1.0,
+        "neutral": 0.5,
+        "risk_off": 0.2
+      }
+    },
+    "signals": {
+      "instruments": [
+        "SPY",
+        "QQQ"
+      ],
+      "trend": {
+        "short_weeks": 13,
+        "long_weeks": 40,
+        "both_positive": 1.0,
+        "one_positive": 0.5,
+        "none_positive": 0.0
+      },
+      "pullback": {
+        "only_in_regime": "risk_on",
+        "high_lookback_weeks": 4,
+        "min_drop": 0.03,
+        "max_drop": 0.08,
+        "require_above_ma_weeks": 40
+      },
+      "blend": {
+        "mode": "weighted",
+        "trend": 0.7,
+        "pullback": 0.3,
+        "additive_bonus": 0.3,
+        "_modes": "weighted: 0.7*trend + 0.3*pullback (max 0.7 without a pullback). additive_capped: min(1, trend + bonus*pullback)"
+      }
+    },
+    "rotation": {
+      "roc_weeks": 13,
+      "band": 0.01,
+      "leader_share": 0.7,
+      "neutral_share": 0.5,
+      "reallocate_unused_share": true
+    },
+    "rebalance": {
+      "band": 0.05,
+      "always_honor_exits": true
+    },
+    "vehicles": {
+      "variants": [
+        "mes",
+        "etf"
+      ],
+      "mes_sleeve": "SPY",
+      "mes_point_value_usd": 5,
+      "spx_per_spy": 10,
+      "round": "floor"
+    },
+    "risk": {
+      "vol_target_annual": 0.12,
+      "vol_lookback_days": 63,
+      "max_scale": 1.0,
+      "_vol_note": "scale = min(max_scale, vol_target / est portfolio vol); with max_scale 1.0 this only ever cuts exposure",
+      "atr_weeks": 14,
+      "stop_atr_mult": 2.5,
+      "stop_cooldown_weeks": 2,
+      "kill_switch": {
+        "max_drawdown": -0.12,
+        "resume_rule": "regime_risk_on",
+        "min_weeks_off": 4,
+        "_note": "live: kill event flags REVIEW REQUIRED on the dashboard; simulator resumes by rule so the backtest stays automatic"
+      }
+    },
+    "costs": {
+      "etf_bps_per_side": 5,
+      "mes_bps_per_side": 2
+    },
+    "cash": {
+      "enabled": true,
+      "series": "DTB3"
+    },
+    "simulation": {
+      "start": "2007-01-01",
+      "start_equity_usd": 100000,
+      "execution": "next_week_open",
+      "holding": "open_to_open"
+    }
+  },
+  "data_sha256": {
+    "DTB3": "5e5a39ef70479a343b8347f71ae8835b53ae2cdfa811c4bab6e06d36b24f72f8",
+    "HYG": "309a73805e42c59cd06e9187b046da6fa9bc290a5ea7fa28274908699331d290",
+    "IEF": "040450f0d0db954585524d537b068045903e357140c08617a5972643be83aa2e",
+    "NFCI": "892aed8f451646b4892082d5bae95d9d89423103ef5e10f1d35572868c111996",
+    "QQQ": "92b79572070ee9dd03dda9bde37b053a59a385b8e8868af527ce33e4f1cb10f0",
+    "RSP": "78f7ccfcf6d820f7085d0871a62265113bd2fb936599af0763f48d5c30d796c6",
+    "SPY": "c94dde381359b4a0bfa58ed245c12705dfa28976098683ef828e9b33bc5dce75",
+    "VIX": "0eae766755cf5f0c6aff7d666e26876547b8c0413e99b1735d3d7ca32669d15a",
+    "VIX3M": "a1eaa2eb9fc6aa82ae453dd9d4c72a6e97ef6e184f33a8ad4a7e2949eda0c278"
+  },
+  "outputs": {
+    "latest": {
+      "params_version": "1.2.0",
+      "week": "2026-12-11",
+      "score": -1,
+      "regime": "neutral",
+      "exposure_cap": 0.5,
+      "votes": {
+        "trend": 0,
+        "vol_structure": -1,
+        "credit": -1,
+        "fin_conditions": 0,
+        "breadth": 1
+      },
+      "factors_missing": 0,
+      "inputs": {
+        "vix_term": 1.082989,
+        "credit": 0.829827,
+        "breadth": 0.300458,
+        "spy": 705.289978,
+        "nfci": -0.422
+      },
+      "signals": {
+        "SPY": {
+          "trend": 0.5,
+          "pullback": 0.0,
+          "score": 0.35,
+          "share": 0.7,
+          "target_pre_vol": 0.1225
+        },
+        "QQQ": {
+          "trend": 0.5,
+          "pullback": 0.0,
+          "score": 0.35,
+          "share": 0.3,
+          "target_pre_vol": 0.0525
+        }
+      },
+      "qqq_spy_13wk_roc": -0.0304,
+      "next_week": {
+        "mes": {
+          "orders": {
+            "variant": "mes",
+            "positions": {
+              "MES": {
+                "contracts": 0,
+                "contract_notional": 35264.5
+              },
+              "QQQ": {
+                "shares": 8,
+                "price": 640.57
+              }
+            },
+            "effective_weight": {
+              "SPY": 0.0,
+              "QQQ": 0.05124560056
+            },
+            "cash_weight": 0.94875439944,
+            "mes_margin_usd": 0,
+            "free_cash_usd": 94875.44,
+            "stops_for_held": {
+              "SPY": 624.75,
+              "QQQ": 428.81
+            },
+            "stop_distance_for_new_entries": {
+              "SPY": 61.53,
+              "QQQ": 87.14
+            }
+          },
+          "vol_scale": 1.0,
+          "model_equity": 347264.34,
+          "model_drawdown": -0.0703,
+          "kill_switch_active": false,
+          "review_required": false,
+          "cooldown_weeks_left": {
+            "SPY": 0,
+            "QQQ": 0
+          },
+          "recent_events": []
+        },
+        "etf": {
+          "orders": {
+            "variant": "etf",
+            "positions": {
+              "SPY": {
+                "shares": 17,
+                "price": 705.29
+              },
+              "QQQ": {
+                "shares": 8,
+                "price": 640.57
+              }
+            },
+            "effective_weight": {
+              "SPY": 0.11989929626000001,
+              "QQQ": 0.05124560056
+            },
+            "mes_equivalent_contracts": 0.35,
+            "cash_weight": 0.82885510318,
+            "stops_for_held": {
+              "SPY": 475.74,
+              "QQQ": 428.81
+            },
+            "stop_distance_for_new_entries": {
+              "SPY": 61.53,
+              "QQQ": 87.14
+            }
+          },
+          "vol_scale": 1.0,
+          "model_equity": 351490.46,
+          "model_drawdown": -0.0753,
+          "kill_switch_active": false,
+          "review_required": false,
+          "cooldown_weeks_left": {
+            "SPY": 0,
+            "QQQ": 0
+          },
+          "recent_events": [
+            {
+              "week": "2020-03-13",
+              "event": "stop",
+              "symbol": "SPY",
+              "stop": 242.69,
+              "fill": 242.69
+            }
+          ]
+        }
+      }
+    },
+    "fetch_manifest": {
+      "fetched_utc": "2026-12-11T23:40:26+00:00",
+      "files": {
+        "SPY": {
+          "source": "yahoo",
+          "rows": 5269,
+          "first": "2006-01-03",
+          "last": "2026-12-11",
+          "sha256": "c94dde381359b4a0bfa58ed245c12705dfa28976098683ef828e9b33bc5dce75"
+        },
+        "QQQ": {
+          "source": "yahoo",
+          "rows": 5269,
+          "first": "2006-01-03",
+          "last": "2026-12-11",
+          "sha256": "92b79572070ee9dd03dda9bde37b053a59a385b8e8868af527ce33e4f1cb10f0"
+        },
+        "HYG": {
+          "source": "yahoo",
+          "rows": 4951,
+          "first": "2007-04-11",
+          "last": "2026-12-11",
+          "sha256": "309a73805e42c59cd06e9187b046da6fa9bc290a5ea7fa28274908699331d290"
+        },
+        "IEF": {
+          "source": "yahoo",
+          "rows": 5269,
+          "first": "2006-01-03",
+          "last": "2026-12-11",
+          "sha256": "040450f0d0db954585524d537b068045903e357140c08617a5972643be83aa2e"
+        },
+        "RSP": {
+          "source": "yahoo",
+          "rows": 5269,
+          "first": "2006-01-03",
+          "last": "2026-12-11",
+          "sha256": "78f7ccfcf6d820f7085d0871a62265113bd2fb936599af0763f48d5c30d796c6"
+        },
+        "VIX": {
+          "source": "cboe",
+          "rows": 5302,
+          "first": "2006-01-03",
+          "last": "2026-12-10",
+          "sha256": "0eae766755cf5f0c6aff7d666e26876547b8c0413e99b1735d3d7ca32669d15a"
+        },
+        "VIX3M": {
+          "source": "cboe",
+          "rows": 4335,
+          "first": "2009-09-18",
+          "last": "2026-12-11",
+          "sha256": "a1eaa2eb9fc6aa82ae453dd9d4c72a6e97ef6e184f33a8ad4a7e2949eda0c278"
+        },
+        "NFCI": {
+          "source": "fred",
+          "rows": 1092,
+          "first": "2006-01-06",
+          "last": "2026-12-04",
+          "sha256": "892aed8f451646b4892082d5bae95d9d89423103ef5e10f1d35572868c111996"
+        },
+        "DTB3": {
+          "source": "fred",
+          "rows": 5239,
+          "first": "2006-01-03",
+          "last": "2026-12-10",
+          "sha256": "5e5a39ef70479a343b8347f71ae8835b53ae2cdfa811c4bab6e06d36b24f72f8"
+        }
+      },
+      "errors": {}
+    }
+  }
+}

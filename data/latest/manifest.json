@@ -1,40 +1,40 @@
 {
-  "fetched_utc": "2026-12-11T23:21:25+00:00",
+  "fetched_utc": "2026-12-11T23:40:26+00:00",
   "files": {
     "SPY": {
       "source": "yahoo",
       "rows": 5269,
       "first": "2006-01-03",
       "last": "2026-12-11",
-      "sha256": "f1002f169bfe919952519a41694fe31b9e5267346fb7c90d43c234a9a7f6ed0d"
+      "sha256": "c94dde381359b4a0bfa58ed245c12705dfa28976098683ef828e9b33bc5dce75"
     },
     "QQQ": {
       "source": "yahoo",
       "rows": 5269,
       "first": "2006-01-03",
       "last": "2026-12-11",
-      "sha256": "158ec3081907382b20aaab8cc7cc57b51318c1b5e1d53a62d2c7cf26b66b2579"
+      "sha256": "92b79572070ee9dd03dda9bde37b053a59a385b8e8868af527ce33e4f1cb10f0"
     },
     "HYG": {
       "source": "yahoo",
       "rows": 4951,
       "first": "2007-04-11",
       "last": "2026-12-11",
-      "sha256": "60a8288b49d817455eed3b3d517dcd1c336bdb98f06b2bec7e122a4e85d276d2"
+      "sha256": "309a73805e42c59cd06e9187b046da6fa9bc290a5ea7fa28274908699331d290"
     },
     "IEF": {
       "source": "yahoo",
       "rows": 5269,
       "first": "2006-01-03",
       "last": "2026-12-11",
-      "sha256": "34023865ac03bc6c54e42750f13d0312540ee2a5d53be3e933880cd041278465"
+      "sha256": "040450f0d0db954585524d537b068045903e357140c08617a5972643be83aa2e"
     },
     "RSP": {
       "source": "yahoo",
       "rows": 5269,
       "first": "2006-01-03",
       "last": "2026-12-11",
-      "sha256": "fb28a7f66d3eb096f0e2655fa05c21ea05ccef7cc2aa7cbbeac5681df9a02316"
+      "sha256": "78f7ccfcf6d820f7085d0871a62265113bd2fb936599af0763f48d5c30d796c6"
     },
     "VIX": {
       "source": "cboe",
@@ -56,6 +56,13 @@
       "first": "2006-01-06",
       "last": "2026-12-04",
       "sha256": "892aed8f451646b4892082d5bae95d9d89423103ef5e10f1d35572868c111996"
+    },
+    "DTB3": {
+      "source": "fred",
+      "rows": 5239,
+      "first": "2006-01-03",
+      "last": "2026-12-10",
+      "sha256": "5e5a39ef70479a343b8347f71ae8835b53ae2cdfa811c4bab6e06d36b24f72f8"
     }
   },
   "errors": {}

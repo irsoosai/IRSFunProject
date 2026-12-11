@@ -1,5 +1,5 @@
 {
-  "params_version": "1.0.0",
+  "params_version": "1.2.0",
   "week": "2026-12-11",
   "score": -1,
   "regime": "neutral",
@@ -18,5 +18,111 @@
     "breadth": 0.300458,
     "spy": 705.289978,
     "nfci": -0.422
+  },
+  "signals": {
+    "SPY": {
+      "trend": 0.5,
+      "pullback": 0.0,
+      "score": 0.35,
+      "share": 0.7,
+      "target_pre_vol": 0.1225
+    },
+    "QQQ": {
+      "trend": 0.5,
+      "pullback": 0.0,
+      "score": 0.35,
+      "share": 0.3,
+      "target_pre_vol": 0.0525
+    }
+  },
+  "qqq_spy_13wk_roc": -0.0304,
+  "next_week": {
+    "mes": {
+      "orders": {
+        "variant": "mes",
+        "positions": {
+          "MES": {
+            "contracts": 0,
+            "contract_notional": 35264.5
+          },
+          "QQQ": {
+            "shares": 8,
+            "price": 640.57
+          }
+        },
+        "effective_weight": {
+          "SPY": 0.0,
+          "QQQ": 0.05124560056
+        },
+        "cash_weight": 0.94875439944,
+        "mes_margin_usd": 0,
+        "free_cash_usd": 94875.44,
+        "stops_for_held": {
+          "SPY": 624.75,
+          "QQQ": 428.81
+        },
+        "stop_distance_for_new_entries": {
+          "SPY": 61.53,
+          "QQQ": 87.14
+        }
+      },
+      "vol_scale": 1.0,
+      "model_equity": 347264.34,
+      "model_drawdown": -0.0703,
+      "kill_switch_active": false,
+      "review_required": false,
+      "cooldown_weeks_left": {
+        "SPY": 0,
+        "QQQ": 0
+      },
+      "recent_events": []
+    },
+    "etf": {
+      "orders": {
+        "variant": "etf",
+        "positions": {
+          "SPY": {
+            "shares": 17,
+            "price": 705.29
+          },
+          "QQQ": {
+            "shares": 8,
+            "price": 640.57
+          }
+        },
+        "effective_weight": {
+          "SPY": 0.11989929626000001,
+          "QQQ": 0.05124560056
+        },
+        "mes_equivalent_contracts": 0.35,
+        "cash_weight": 0.82885510318,
+        "stops_for_held": {
+          "SPY": 475.74,
+          "QQQ": 428.81
+        },
+        "stop_distance_for_new_entries": {
+          "SPY": 61.53,
+          "QQQ": 87.14
+        }
+      },
+      "vol_scale": 1.0,
+      "model_equity": 351490.46,
+      "model_drawdown": -0.0753,
+      "kill_switch_active": false,
+      "review_required": false,
+      "cooldown_weeks_left": {
+        "SPY": 0,
+        "QQQ": 0
+      },
+      "recent_events": [
+        {
+          "week": "2020-03-13",
+          "event": "stop",
+          "symbol": "SPY",
+          "stop": 242.69,
+          "fill": 242.69
+        }
+      ]
+    }
   }
 }
