@@ -100,6 +100,18 @@ def test_nfci_publication_lag(setup):
     assert used_first == raw_first + pd.Timedelta(weeks=1)
 
 
+def test_latest_nfci_release_is_used(setup):
+    """The newest NFCI print must reach the panel one week later, not be dropped."""
+    params, raw = setup
+    raw["NFCI"] = raw["NFCI"].copy()
+    raw["NFCI"].iloc[-1, 0] = 1.2345
+    last_obs = raw["NFCI"].index[-1]
+    asof = last_obs + pd.Timedelta(weeks=1)
+    panel = build_weekly_panel(raw, params, asof)
+    assert panel.index[-1] == asof
+    assert panel["NFCI"].iloc[-1] == raw["NFCI"]["value"].iloc[-1]
+
+
 def test_missing_factor_votes_neutral(setup):
     params, raw = setup
     raw = {k: v for k, v in raw.items() if k != "VIX3M"}
