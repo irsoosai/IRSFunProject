@@ -38,7 +38,9 @@ def build_weekly_panel(raw: dict[str, pd.DataFrame], params: dict,
         ser = raw[s]["value"]
         ser = ser.resample(rule).last()
         lag = d["publication_lag_weeks"].get(s, 0)
-        cols[s] = ser.shift(lag)
+        # shift the dates forward (not the values) so the newest release is
+        # kept and lands on the week it actually becomes usable
+        cols[s] = ser.shift(lag, freq=rule) if lag else ser
     panel = pd.DataFrame(cols).sort_index()
     panel = panel[panel.index <= asof]
     panel = panel.ffill(limit=d["max_ffill_weeks"])
