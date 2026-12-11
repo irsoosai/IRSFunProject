@@ -49,6 +49,7 @@ def _synthetic_store(tmp_path):
     nfci = pd.DataFrame({"value": np.where(crash_w, 0.6, -0.5)},
                         index=pd.Index(fridays, name="date"))
     nfci.to_csv(tmp_path / "NFCI.csv")
+    pd.DataFrame({"value": 2.0}, index=pd.Index(days, name="date")).to_csv(tmp_path / "DTB3.csv")
     return tmp_path
 
 
@@ -66,8 +67,9 @@ def _regime(raw, params, asof):
 
 def test_params_hash_stable():
     a = config.load_params("1.0.0")
-    b = config.load_params()
+    b = config.load_params("1.0.0")
     assert a["_meta"]["sha256"] == b["_meta"]["sha256"]
+    assert config.load_params()["_meta"]["sha256"] != a["_meta"]["sha256"]
     assert len(a["_meta"]["sha256"]) == 64
 
 

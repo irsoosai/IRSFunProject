@@ -1,0 +1,132 @@
+{
+  "version": "1.1.0",
+  "created": "2026-12-11",
+  "note": "Adds layer 2: trend + pullback signals, QQQ/SPY rotation, rebalance band, MES vs ETF vehicle variants. Regime unchanged from 1.0.0.",
+  "account": {
+    "capital_usd": 100000,
+    "instruments": [
+      "SPY",
+      "QQQ",
+      "MES"
+    ],
+    "mes_proxy": "SPY",
+    "mes_multiplier_usd_per_spx_point": 5,
+    "spy_to_spx_ratio": 10,
+    "direction": "long_flat"
+  },
+  "data": {
+    "start": "2006-01-01",
+    "yahoo_symbols": [
+      "SPY",
+      "QQQ",
+      "HYG",
+      "IEF",
+      "RSP"
+    ],
+    "cboe_symbols": [
+      "VIX",
+      "VIX3M"
+    ],
+    "fred_series": [
+      "NFCI"
+    ],
+    "week_ends_on": "W-FRI",
+    "publication_lag_weeks": {
+      "NFCI": 1
+    },
+    "max_ffill_weeks": 2
+  },
+  "validation": {
+    "backtest_start": "2007-01-01",
+    "holdout_start": "2023-01-01",
+    "holdout_locked": true
+  },
+  "regime": {
+    "factors": {
+      "trend": {
+        "enabled": true,
+        "ma_weeks": 40,
+        "slope_lookback_weeks": 4
+      },
+      "vol_structure": {
+        "enabled": true,
+        "calm_below": 0.9,
+        "stress_above": 1.0
+      },
+      "credit": {
+        "enabled": true,
+        "roc_weeks": 13,
+        "bull_above": 0.0,
+        "bear_below": -0.02
+      },
+      "fin_conditions": {
+        "enabled": true,
+        "chg_weeks": 13,
+        "bear_level_above": 0.0,
+        "bear_chg_above": 0.15
+      },
+      "breadth": {
+        "enabled": true,
+        "ma_weeks": 26,
+        "bear_gap_below": -0.02
+      }
+    },
+    "buckets": {
+      "risk_on_min_score": 2,
+      "risk_off_max_score": -2
+    },
+    "exposure_cap": {
+      "risk_on": 1.0,
+      "neutral": 0.5,
+      "risk_off": 0.2
+    }
+  },
+  "signals": {
+    "instruments": [
+      "SPY",
+      "QQQ"
+    ],
+    "trend": {
+      "short_weeks": 13,
+      "long_weeks": 40,
+      "both_positive": 1.0,
+      "one_positive": 0.5,
+      "none_positive": 0.0
+    },
+    "pullback": {
+      "only_in_regime": "risk_on",
+      "high_lookback_weeks": 4,
+      "min_drop": 0.03,
+      "max_drop": 0.08,
+      "require_above_ma_weeks": 40
+    },
+    "blend": {
+      "mode": "weighted",
+      "trend": 0.7,
+      "pullback": 0.3,
+      "additive_bonus": 0.3,
+      "_modes": "weighted: 0.7*trend + 0.3*pullback (max 0.7 without a pullback). additive_capped: min(1, trend + bonus*pullback)"
+    }
+  },
+  "rotation": {
+    "roc_weeks": 13,
+    "band": 0.01,
+    "leader_share": 0.7,
+    "neutral_share": 0.5,
+    "reallocate_unused_share": true
+  },
+  "rebalance": {
+    "band": 0.05,
+    "always_honor_exits": true
+  },
+  "vehicles": {
+    "variants": [
+      "mes",
+      "etf"
+    ],
+    "mes_sleeve": "SPY",
+    "mes_point_value_usd": 5,
+    "spx_per_spy": 10,
+    "round": "floor"
+  }
+}

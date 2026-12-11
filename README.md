@@ -6,9 +6,9 @@ Decisions are made on Friday's close and executed at Monday's open.
 ## Layers
 
 1. Data + regime (built): five factor votes -> score -> risk_on / neutral / risk_off -> exposure cap
-2. Signals (next): trend, pullback entry, QQQ/SPY rotation
-3. Portfolio + risk: vol-target sizing, ATR stop, -12% kill switch
-4. Backtest: walk-forward, crisis splits, sensitivity, cost stress, random-entry, Monte Carlo
+2. Signals (built): trend, pullback entry, QQQ/SPY rotation, rebalance band, MES vs ETF variants
+3. Portfolio + risk (built): vol cap, ATR stop + cooldown, -12% kill switch, costs, cash yield, MES margin
+4. Backtest (next): walk-forward, crisis splits, sensitivity, cost stress, random-entry, Monte Carlo
 5. Dashboard: index.html (GitHub Pages)
 
 ## Regime factors (v1.0.0)
@@ -23,6 +23,38 @@ Decisions are made on Friday's close and executed at Monday's open.
 
 Score = sum of votes (-5..+5). Score >= 2 is risk_on (cap 100%), <= -2 is risk_off (cap 20%), otherwise neutral (cap 50%).
 A factor with missing data votes 0.
+
+## Signals (v1.1.0)
+
+| Step | Rule |
+|---|---|
+| trend | 1.0 if 13-wk and 40-wk momentum both > 0, 0.5 if one, 0 if neither |
+| pullback | 1.0 if regime is risk_on, price 3-8% below its 4-wk high, and above its 40-wk MA |
+| score | weighted: 0.7*trend + 0.3*pullback, or additive_capped: min(1, trend + 0.3*pullback) |
+| rotation | QQQ/SPY 13-wk change > +1%: 70/30 to QQQ; < -1%: 30/70 to SPY; else 50/50 |
+| target | exposure_cap * score * share, with unused share moved to the instrument still in trend |
+| band | hold last week's weight unless the target moves > 5%; full exits always execute |
+
+Vehicle variants, both reported every week:
+- mes: S&P sleeve as MES contracts (SPX ~ SPY*10, $5/pt, rounded down), QQQ as ETF shares
+- etf: SPY and QQQ as ETF shares, MES-equivalent contracts shown for reference
+
+Weights are before volatility scaling (layer 3).
+
+## Risk and simulation (v1.2.0)
+
+| Item | Rule |
+|---|---|
+| timing | decide Friday close; trade Monday open; hold open to next open |
+| vol cap | scale = min(1, 12% / portfolio vol from 63-day covariance); only ever cuts |
+| stop | entry open - 2.5 x 14-wk ATR; checked on weekly low; fill at min(open, stop); 2-wk cooldown |
+| kill switch | equity -12% from peak: go flat; resume after >= 4 wks when regime is risk_on (live: REVIEW REQUIRED flag) |
+| costs | 5 bps per side ETF, 2 bps MES |
+| cash | uninvested cash earns the 3-month T-bill rate (FRED DTB3) |
+| MES | S&P sleeve trades only when the whole-contract count changes; margin $2,767/contract reported |
+
+Outputs: `output/latest.json` (next week's orders per variant, stops, margin, model equity, kill status),
+`output/sim_etf.csv` and `output/sim_mes.csv` (full weekly simulation history).
 
 ## Reproducibility
 

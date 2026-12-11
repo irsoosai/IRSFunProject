@@ -1,8 +1,8 @@
 """Entry point.
 
-  python -m engine.run                       fetch data, score regime, log run (latest params)
+  python -m engine.run                       fetch data, run all layers, log run (latest params)
   python -m engine.run --no-fetch            use data already in data/latest
-  python -m engine.run --params 1.0.0 --asof 2026-12-11
+  python -m engine.run --params 1.2.0 --asof 2026-12-11
 """
 import argparse
 import json
@@ -11,16 +11,57 @@ import pandas as pd
 
 from .config import ROOT, load_params
 from .data import STORE, load_store, refresh_store, store_fingerprint
-from .features import build_weekly_panel, derive
-from .regime import compute_regime
+from .pipeline import build
 from .runlog import write_run
+from .signals import apply_band
+from .sizing import size_variant
 
 OUT = ROOT / "output"
 
 
+def _r(x, n=4):
+    return None if x is None or pd.isna(x) else round(float(x), n)
+
+
+def _regime_latest(feat, reg):
+    last = reg.iloc[-1]
+    return {
+        "week": str(reg.index[-1].date()),
+        "score": int(last["score"]),
+        "regime": last["regime"],
+        "exposure_cap": float(last["exposure_cap"]),
+        "votes": {c[2:]: int(last[c]) for c in reg.columns if c.startswith("v_")},
+        "factors_missing": int(last["factors_missing"]),
+        "inputs": {k: _r(v, 6) for k, v in feat.iloc[-1].items()},
+    }
+
+
+def _signals_latest(tg, syms):
+    last = tg.iloc[-1]
+    return {s: {"trend": _r(last[f"trend_{s}"]), "pullback": _r(last[f"pullback_{s}"]),
+                "score": _r(last[f"score_{s}"]), "share": _r(last[f"share_{s}"]),
+                "target_pre_vol": _r(last[f"target_{s}"])} for s in syms}
+
+
+def _orders(pending, prices, params, variant):
+    acct, vp = params["account"], params["vehicles"]
+    cap = acct["capital_usd"]
+    # round contracts once, on the real account size (not on the model's equity)
+    sized = size_variant(variant, pending["weights_unrounded"], prices, cap, vp)
+    if variant == "mes":
+        n = sized["positions"].get("MES", {}).get("contracts", 0)
+        m = n * acct["mes_margin_per_contract_usd"]
+        etf_cash = sum(p["shares"] * p["price"] for k, p in sized["positions"].items() if k != "MES")
+        sized["mes_margin_usd"] = m
+        sized["free_cash_usd"] = round(cap - m - etf_cash, 2)
+    sized["stops_for_held"] = pending["stops_now"]
+    sized["stop_distance_for_new_entries"] = pending["new_entry_stop_distance"]
+    return sized
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--params", default=None, help="params version, e.g. 1.0.0 (default latest)")
+    ap.add_argument("--params", default=None, help="params version, e.g. 1.2.0 (default latest)")
     ap.add_argument("--asof", default=None, help="YYYY-MM-DD (default today)")
     ap.add_argument("--no-fetch", action="store_true")
     a = ap.parse_args(argv)
@@ -34,32 +75,47 @@ def main(argv=None):
         if manifest["errors"]:
             print("fetch errors:", json.dumps(manifest["errors"], indent=2))
 
-    raw = load_store()
-    panel = build_weekly_panel(raw, params, asof)
-    feat = derive(panel)
-    reg = compute_regime(feat, params)
-
+    res = build(load_store(), params, asof)
+    feat, reg = res["feat"], res["reg"]
     OUT.mkdir(exist_ok=True)
     hist = feat.join(reg)
-    hist.to_csv(OUT / "regime_history.csv", float_format="%.6f")
+    latest = {"params_version": params["version"], **_regime_latest(feat, reg)}
 
-    last = reg.iloc[-1]
-    latest = {
-        "week": str(reg.index[-1].date()),
-        "score": int(last["score"]),
-        "regime": last["regime"],
-        "exposure_cap": float(last["exposure_cap"]),
-        "votes": {c[2:]: int(last[c]) for c in reg.columns if c.startswith("v_")},
-        "factors_missing": int(last["factors_missing"]),
-        "inputs": {k: (None if pd.isna(v) else round(float(v), 6))
-                   for k, v in feat.iloc[-1].items()},
-    }
-    (OUT / "latest.json").write_text(json.dumps(
-        {"params_version": params["version"], **latest}, indent=2))
-    path = write_run("regime", str(asof.date()), params, store_fingerprint(STORE),
-                     {"latest": latest, "fetch_manifest": manifest,
-                      "last_13_weeks": reg.tail(13).reset_index().astype(str).to_dict("records")})
-    print(json.dumps(latest, indent=2))
+    if "tg" in res:
+        syms = params["signals"]["instruments"]
+        tg = res["tg"]
+        hist = hist.join(tg)
+        latest["signals"] = _signals_latest(tg, syms)
+        latest["qqq_spy_13wk_roc"] = _r(tg["rel_roc"].iloc[-1])
+        prices = {s: float(res["panel"][f"{s}_close"].iloc[-1]) for s in syms}
+        if "sims" in res:
+            latest["next_week"] = {}
+            for v, (sh, ev, pend) in res["sims"].items():
+                sh.to_csv(OUT / f"sim_{v}.csv", float_format="%.6f")
+                latest["next_week"][v] = {
+                    "orders": _orders(pend, prices, params, v),
+                    "vol_scale": _r(pend["vol_scale"]),
+                    "model_equity": _r(pend["equity"], 2),
+                    "model_drawdown": _r(pend["equity"] / pend["peak"] - 1),
+                    "kill_switch_active": pend["killed"],
+                    "review_required": pend["killed"],
+                    "cooldown_weeks_left": pend["cooldown_weeks_left"],
+                    "recent_events": ev[-5:],
+                }
+        else:
+            held = apply_band(tg, syms, params["rebalance"]["band"],
+                              params["rebalance"]["always_honor_exits"])
+            hist = hist.join(held)
+            w = {s: float(held[f"held_{s}"].iloc[-1]) for s in syms}
+            latest["variants"] = {v: size_variant(v, w, prices, params["account"]["capital_usd"],
+                                                  params["vehicles"])
+                                  for v in params["vehicles"]["variants"]}
+
+    hist.to_csv(OUT / "regime_history.csv", float_format="%.6f")
+    (OUT / "latest.json").write_text(json.dumps(latest, indent=2, default=str))
+    path = write_run("weekly", str(asof.date()), params, store_fingerprint(STORE),
+                     {"latest": latest, "fetch_manifest": manifest})
+    print(json.dumps(latest, indent=2, default=str))
     print("run log:", path.relative_to(ROOT))
 
 
