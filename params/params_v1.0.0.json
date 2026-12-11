@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "created": "2026-12-11",
+  "note": "Initial design. Every tunable number lives here. Never edit a released file; copy to a new version and log it in CHANGELOG.md.",
+
+  "account": {
+    "capital_usd": 100000,
+    "instruments": ["SPY", "QQQ", "MES"],
+    "mes_proxy": "SPY",
+    "mes_multiplier_usd_per_spx_point": 5,
+    "spy_to_spx_ratio": 10,
+    "direction": "long_flat"
+  },
+
+  "data": {
+    "start": "2006-01-01",
+    "yahoo_symbols": ["SPY", "QQQ", "HYG", "IEF", "RSP"],
+    "cboe_symbols": ["VIX", "VIX3M"],
+    "fred_series": ["NFCI"],
+    "week_ends_on": "W-FRI",
+    "publication_lag_weeks": {
+      "NFCI": 1
+    },
+    "max_ffill_weeks": 2
+  },
+
+  "validation": {
+    "backtest_start": "2007-01-01",
+    "holdout_start": "2023-01-01",
+    "holdout_locked": true
+  },
+
+  "regime": {
+    "factors": {
+      "trend": {
+        "enabled": true,
+        "ma_weeks": 40,
+        "slope_lookback_weeks": 4
+      },
+      "vol_structure": {
+        "enabled": true,
+        "calm_below": 0.90,
+        "stress_above": 1.00
+      },
+      "credit": {
+        "enabled": true,
+        "roc_weeks": 13,
+        "bull_above": 0.0,
+        "bear_below": -0.02
+      },
+      "fin_conditions": {
+        "enabled": true,
+        "chg_weeks": 13,
+        "bear_level_above": 0.0,
+        "bear_chg_above": 0.15
+      },
+      "breadth": {
+        "enabled": true,
+        "ma_weeks": 26,
+        "bear_gap_below": -0.02
+      }
+    },
+    "buckets": {
+      "risk_on_min_score": 2,
+      "risk_off_max_score": -2
+    },
+    "exposure_cap": {
+      "risk_on": 1.00,
+      "neutral": 0.50,
+      "risk_off": 0.20
+    }
+  }
+}
