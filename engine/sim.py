@@ -3,6 +3,8 @@
 Timing (decision week t, execution bar t+1):
   * Decide on Friday close of week t using only data up to t.
   * Trade at the Monday open of week t+1; hold open(t+1) -> open(t+2).
+  * Stop (trailing): set at entry open - k*ATR, then each week raised to
+    max(stop, highest close since entry - k*ATR); never lowered.
   * Stop check during bar t+1: if its low <= stop, exit at min(open, stop),
     the rest of the period is cash, and the instrument sits out stop_cooldown_weeks.
   * Equity after the period feeds the kill switch, which acts at the next decision.
@@ -37,6 +39,10 @@ def simulate(panel, reg, tg, cov, atr, cash_rate, params, variant="etf"):
     peak = eq
     w = {s: 0.0 for s in syms}
     stop = {s: np.nan for s in syms}
+    hc = {s: np.nan for s in syms}  # highest close since entry (trailing stop)
+    trailing = rk.get("stop_type", "fixed") == "trailing"
+    round_cap = (float(acct["capital_usd"]) if vp.get("mes_round_on") == "account_capital"
+                 else None)
     cool = {s: 0 for s in syms}
     killed, killed_at = False, None
     prev_contracts = 0
@@ -65,8 +71,9 @@ def simulate(panel, reg, tg, cov, atr, cash_rate, params, variant="etf"):
         unrounded = dict(new)
         if variant == "mes":
             notional = float(panel[f"{ms}_close"].iloc[t]) * vp["spx_per_spy"] * vp["mes_point_value_usd"]
-            contracts = math.floor(new[ms] * eq_now / notional) if notional > 0 else 0
-            new[ms] = contracts * notional / eq_now
+            base = round_cap or eq_now
+            contracts = math.floor(new[ms] * base / notional) if notional > 0 else 0
+            new[ms] = contracts * notional / base
         return tgt, sc, des, new, contracts, unrounded
 
     for t in range(len(idx) - 1):
@@ -91,10 +98,15 @@ def simulate(panel, reg, tg, cov, atr, cash_rate, params, variant="etf"):
         stopped = []
         for s in syms:
             o1 = float(panel[f"{s}_open"].loc[b])
+            a_t = float(atr[s].iloc[t])
             if new[s] > 0 and w[s] == 0:
-                stop[s] = o1 - rk["stop_atr_mult"] * float(atr[s].iloc[t])
+                stop[s] = o1 - rk["stop_atr_mult"] * a_t
+                hc[s] = o1
+            elif new[s] > 0 and trailing and not np.isnan(hc[s]):
+                stop[s] = max(stop[s], hc[s] - rk["stop_atr_mult"] * a_t)
             if new[s] == 0:
                 stop[s] = np.nan
+                hc[s] = np.nan
                 continue
             lo = float(panel[f"{s}_low"].loc[b])
             nxt = (float(panel[f"{s}_open"].iloc[t + 2]) if t + 2 < len(idx)
@@ -107,6 +119,7 @@ def simulate(panel, reg, tg, cov, atr, cash_rate, params, variant="etf"):
                                "stop": round(stop[s], 2), "fill": round(px, 2)})
             else:
                 port_r += new[s] * (nxt / o1 - 1)
+                hc[s] = max(hc[s], float(panel[f"{s}_close"].loc[b]))
         cash_w = max(0.0, 1.0 - sum(new.values()))
         rc = float(cash_rate.iloc[t])
         eq_prev = eq
@@ -115,6 +128,7 @@ def simulate(panel, reg, tg, cov, atr, cash_rate, params, variant="etf"):
         for s in stopped:
             new[s] = 0.0
             stop[s] = np.nan
+            hc[s] = np.nan
             cool[s] = rk["stop_cooldown_weeks"]
             if variant == "mes" and s == vp["mes_sleeve"]:
                 prev_contracts = 0
@@ -140,13 +154,20 @@ def simulate(panel, reg, tg, cov, atr, cash_rate, params, variant="etf"):
                      **({"mes_contracts": contracts} if variant == "mes" else {})})
 
     hist = pd.DataFrame(rows).set_index("week") if rows else pd.DataFrame()
+
+    def _next_stop(s, t):
+        if trailing and not np.isnan(hc[s]):
+            return max(stop[s], hc[s] - rk["stop_atr_mult"] * float(atr[s].iloc[t]))
+        return stop[s]
+
     t = len(idx) - 1
     tgt, sc, des, nxt_w, contracts, unrounded = decide(t, eq, w)
     pending = {"decision_week": str(idx[t].date()), "vol_scale": sc, "killed": killed,
                "target": tgt, "desired": des, "weights": nxt_w, "weights_unrounded": unrounded,
                "mes_contracts": contracts,
-               "held_now": dict(w), "stops_now": {s: (None if np.isnan(stop[s]) else round(stop[s], 2))
-                                                 for s in syms},
+               "held_now": dict(w),
+               "stops_now": {s: round(_next_stop(s, t), 2) for s in syms
+                             if w[s] > 0 and not np.isnan(stop[s])},
                "new_entry_stop_distance": {s: round(rk["stop_atr_mult"] * float(atr[s].iloc[t]), 2)
                                            for s in syms},
                "cooldown_weeks_left": dict(cool), "equity": eq, "peak": peak}

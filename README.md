@@ -8,7 +8,7 @@ Decisions are made on Friday's close and executed at Monday's open.
 1. Data + regime (built): five factor votes -> score -> risk_on / neutral / risk_off -> exposure cap
 2. Signals (built): trend, pullback entry, QQQ/SPY rotation, rebalance band, MES vs ETF variants
 3. Portfolio + risk (built): vol cap, ATR stop + cooldown, -12% kill switch, costs, cash yield, MES margin
-4. Backtest (next): walk-forward, crisis splits, sensitivity, cost stress, random-entry, Monte Carlo
+4. Backtest (built): headline vs SPY, per-year, crisis windows, ablations, +-20% sensitivity, cost stress, random-timing, Monte Carlo, pass/fail
 5. Dashboard: index.html (GitHub Pages)
 
 ## Regime factors (v1.0.0)
@@ -47,14 +47,25 @@ Weights are before volatility scaling (layer 3).
 |---|---|
 | timing | decide Friday close; trade Monday open; hold open to next open |
 | vol cap | scale = min(1, 12% / portfolio vol from 63-day covariance); only ever cuts |
-| stop | entry open - 2.5 x 14-wk ATR; checked on weekly low; fill at min(open, stop); 2-wk cooldown |
+| stop | trailing: entry open - 2.5 x 14-wk ATR, raised weekly to highest close since entry - 2.5 x ATR, never lowered; checked on weekly low; fill at min(open, stop); 2-wk cooldown |
 | kill switch | equity -12% from peak: go flat; resume after >= 4 wks when regime is risk_on (live: REVIEW REQUIRED flag) |
 | costs | 5 bps per side ETF, 2 bps MES |
 | cash | uninvested cash earns the 3-month T-bill rate (FRED DTB3) |
-| MES | S&P sleeve trades only when the whole-contract count changes; margin $2,767/contract reported |
+| MES | contracts = floor(weight x account capital / notional); trades only when the count changes; margin $2,767/contract reported |
 
 Outputs: `output/latest.json` (next week's orders per variant, stops, margin, model equity, kill status),
 `output/sim_etf.csv` and `output/sim_mes.csv` (full weekly simulation history).
+
+## Backtest (layer 4)
+
+Run: Actions -> backtest -> Run workflow. Report lands in `backtest/report_v<ver>.md` (also shown on the run's summary page),
+with full detail in `report_v<ver>.json` and equity curves in `equity_v<ver>.csv`.
+
+- Development period only: data from `validation.holdout_start` (2023-01-01) onward is deleted before the run.
+- The holdout can only be run from a params version with `holdout_locked: false`, which must be logged in CHANGELOG.md.
+- Pass criteria (all must pass): Sharpe >= 0.6; max DD <= half of SPY's; every +-20% parameter change keeps >= 70% of base Sharpe;
+  Sharpe >= 0.5 at 2x costs; beats >= 90% of random-timing runs; Monte Carlo 95% worst max DD >= -25%.
+- Ablations remove one component at a time (regime, pullback, rotation, vol cap, stops, kill switch, band) to show what each adds.
 
 ## Reproducibility
 

@@ -58,15 +58,22 @@ def compute_targets(panel: pd.DataFrame, reg: pd.DataFrame, params: dict) -> pd.
     sh = rotation_shares(panel["SPY_close"].reindex(reg.index),
                          panel["QQQ_close"].reindex(reg.index), rp)
     out["rel_roc"] = sh["rel_roc"]
-    syms = sp["instruments"]
+    for s in sp["instruments"]:
+        out[f"share_{s}"] = sh[s]
+    return finalize_targets(out, reg, params)
+
+
+def finalize_targets(out: pd.DataFrame, reg: pd.DataFrame, params: dict) -> pd.DataFrame:
+    """score_* and share_* columns -> target_* columns (shared by live run and backtest)."""
+    syms, rp = params["signals"]["instruments"], params["rotation"]
+    out = out.copy()
     if rp["reallocate_unused_share"]:
-        denom = sum(sh[s] * (out[f"score_{s}"] > 0) for s in syms)
+        denom = sum(out[f"share_{s}"] * (out[f"score_{s}"] > 0) for s in syms)
         denom = denom.where(denom > 0, 1.0)
     else:
         denom = 1.0
     for s in syms:
-        out[f"share_{s}"] = sh[s]
-        w = reg["exposure_cap"] * out[f"score_{s}"] * sh[s] / denom
+        w = reg["exposure_cap"] * out[f"score_{s}"] * out[f"share_{s}"] / denom
         out[f"target_{s}"] = w.fillna(0.0).clip(lower=0.0)
     out["target_total"] = out[[f"target_{s}" for s in syms]].sum(axis=1)
     return out
