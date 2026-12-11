@@ -1,0 +1,58 @@
+name: backtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      params:
+        description: "params version (blank = latest)"
+        required: false
+        default: ""
+      holdout:
+        description: "include holdout (only works if params file has holdout_locked=false)"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: engine
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      - name: refresh data
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: |
+          if [ -n "${{ inputs.params }}" ]; then
+            python -m engine.run --params "${{ inputs.params }}"
+          else
+            python -m engine.run
+          fi
+      - name: backtest
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.params }}" ]; then ARGS="--params ${{ inputs.params }}"; fi
+          if [ "${{ inputs.holdout }}" = "true" ]; then ARGS="$ARGS --holdout"; fi
+          python -m engine.backtest $ARGS
+      - name: job summary
+        run: |
+          f=$(ls -t backtest/report_*.md | head -1)
+          cat "$f" >> "$GITHUB_STEP_SUMMARY"
+      - name: commit report
+        run: |
+          git config user.name  "weeklybot"
+          git config user.email "weeklybot@users.noreply.github.com"
+          git add data/latest output runs backtest
+          git diff --cached --quiet || git commit -m "backtest $(date -u +%F)"
+          git push
