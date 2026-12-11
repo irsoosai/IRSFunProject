@@ -1,0 +1,57 @@
+{
+  "fetched_utc": "2026-12-11T23:07:09+00:00",
+  "files": {
+    "SPY": {
+      "source": "yahoo",
+      "rows": 5269,
+      "first": "2006-01-03",
+      "last": "2026-12-11",
+      "sha256": "ad7e673079a29a86c5c8bcfe30914d42608daeab014000692712f480d50f38a0"
+    },
+    "QQQ": {
+      "source": "yahoo",
+      "rows": 5269,
+      "first": "2006-01-03",
+      "last": "2026-12-11",
+      "sha256": "a74b426a1c32fa4ae7d3eb6f44936125cc4486ebb5f71e32caeb342f1e800030"
+    },
+    "HYG": {
+      "source": "yahoo",
+      "rows": 4951,
+      "first": "2007-04-11",
+      "last": "2026-12-11",
+      "sha256": "ea40e2c774b0cd2afb58bb4b761e9e2ca31445d47c4db006dbf37049f600344c"
+    },
+    "IEF": {
+      "source": "yahoo",
+      "rows": 5269,
+      "first": "2006-01-03",
+      "last": "2026-12-11",
+      "sha256": "3119c628144678a7208d6958a45129b083beff3f36ed1e0e162da6b508b75e8e"
+    },
+    "RSP": {
+      "source": "yahoo",
+      "rows": 5269,
+      "first": "2006-01-03",
+      "last": "2026-12-11",
+      "sha256": "ab18af524065647ea6f2e919c4468821a7a0983d2c6c2f15fd6ae2dfeacb711e"
+    },
+    "VIX": {
+      "source": "cboe",
+      "rows": 5302,
+      "first": "2006-01-03",
+      "last": "2026-12-10",
+      "sha256": "0eae766755cf5f0c6aff7d666e26876547b8c0413e99b1735d3d7ca32669d15a"
+    },
+    "VIX3M": {
+      "source": "cboe",
+      "rows": 4335,
+      "first": "2009-09-18",
+      "last": "2026-12-11",
+      "sha256": "a1eaa2eb9fc6aa82ae453dd9d4c72a6e97ef6e184f33a8ad4a7e2949eda0c278"
+    }
+  },
+  "errors": {
+    "NFCI": "FRED_API_KEY not set"
+  }
+}

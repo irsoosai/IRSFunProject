@@ -1,0 +1,22 @@
+{
+  "params_version": "1.0.0",
+  "week": "2026-12-11",
+  "score": -1,
+  "regime": "neutral",
+  "exposure_cap": 0.5,
+  "votes": {
+    "trend": 0,
+    "vol_structure": -1,
+    "credit": -1,
+    "fin_conditions": 0,
+    "breadth": 1
+  },
+  "factors_missing": 1,
+  "inputs": {
+    "vix_term": 1.082989,
+    "credit": 0.829827,
+    "breadth": 0.300458,
+    "spy": 705.289978,
+    "nfci": null
+  }
+}

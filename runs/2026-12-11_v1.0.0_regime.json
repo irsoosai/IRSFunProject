@@ -1,0 +1,339 @@
+{
+  "kind": "regime",
+  "asof": "2026-12-11",
+  "written_utc": "2026-12-11T23:07:10+00:00",
+  "code_commit": "a711f162caaf8737b9d6796819686bef44e1647c",
+  "params_version": "1.0.0",
+  "params_sha256": "2d5374d7d33d139b893909c380a00fcb96b21c76c4cef4678ab7c294bdd5518c",
+  "params": {
+    "version": "1.0.0",
+    "created": "2026-12-11",
+    "note": "Initial design. Every tunable number lives here. Never edit a released file; copy to a new version and log it in CHANGELOG.md.",
+    "account": {
+      "capital_usd": 100000,
+      "instruments": [
+        "SPY",
+        "QQQ",
+        "MES"
+      ],
+      "mes_proxy": "SPY",
+      "mes_multiplier_usd_per_spx_point": 5,
+      "spy_to_spx_ratio": 10,
+      "direction": "long_flat"
+    },
+    "data": {
+      "start": "2006-01-01",
+      "yahoo_symbols": [
+        "SPY",
+        "QQQ",
+        "HYG",
+        "IEF",
+        "RSP"
+      ],
+      "cboe_symbols": [
+        "VIX",
+        "VIX3M"
+      ],
+      "fred_series": [
+        "NFCI"
+      ],
+      "week_ends_on": "W-FRI",
+      "publication_lag_weeks": {
+        "NFCI": 1
+      },
+      "max_ffill_weeks": 2
+    },
+    "validation": {
+      "backtest_start": "2007-01-01",
+      "holdout_start": "2023-01-01",
+      "holdout_locked": true
+    },
+    "regime": {
+      "factors": {
+        "trend": {
+          "enabled": true,
+          "ma_weeks": 40,
+          "slope_lookback_weeks": 4
+        },
+        "vol_structure": {
+          "enabled": true,
+          "calm_below": 0.9,
+          "stress_above": 1.0
+        },
+        "credit": {
+          "enabled": true,
+          "roc_weeks": 13,
+          "bull_above": 0.0,
+          "bear_below": -0.02
+        },
+        "fin_conditions": {
+          "enabled": true,
+          "chg_weeks": 13,
+          "bear_level_above": 0.0,
+          "bear_chg_above": 0.15
+        },
+        "breadth": {
+          "enabled": true,
+          "ma_weeks": 26,
+          "bear_gap_below": -0.02
+        }
+      },
+      "buckets": {
+        "risk_on_min_score": 2,
+        "risk_off_max_score": -2
+      },
+      "exposure_cap": {
+        "risk_on": 1.0,
+        "neutral": 0.5,
+        "risk_off": 0.2
+      }
+    }
+  },
+  "data_sha256": {
+    "HYG": "ea40e2c774b0cd2afb58bb4b761e9e2ca31445d47c4db006dbf37049f600344c",
+    "IEF": "3119c628144678a7208d6958a45129b083beff3f36ed1e0e162da6b508b75e8e",
+    "QQQ": "a74b426a1c32fa4ae7d3eb6f44936125cc4486ebb5f71e32caeb342f1e800030",
+    "RSP": "ab18af524065647ea6f2e919c4468821a7a0983d2c6c2f15fd6ae2dfeacb711e",
+    "SPY": "ad7e673079a29a86c5c8bcfe30914d42608daeab014000692712f480d50f38a0",
+    "VIX": "0eae766755cf5f0c6aff7d666e26876547b8c0413e99b1735d3d7ca32669d15a",
+    "VIX3M": "a1eaa2eb9fc6aa82ae453dd9d4c72a6e97ef6e184f33a8ad4a7e2949eda0c278"
+  },
+  "outputs": {
+    "latest": {
+      "week": "2026-12-11",
+      "score": -1,
+      "regime": "neutral",
+      "exposure_cap": 0.5,
+      "votes": {
+        "trend": 0,
+        "vol_structure": -1,
+        "credit": -1,
+        "fin_conditions": 0,
+        "breadth": 1
+      },
+      "factors_missing": 1,
+      "inputs": {
+        "vix_term": 1.082989,
+        "credit": 0.829827,
+        "breadth": 0.300458,
+        "spy": 705.289978,
+        "nfci": null
+      }
+    },
+    "fetch_manifest": {
+      "fetched_utc": "2026-12-11T23:07:09+00:00",
+      "files": {
+        "SPY": {
+          "source": "yahoo",
+          "rows": 5269,
+          "first": "2006-01-03",
+          "last": "2026-12-11",
+          "sha256": "ad7e673079a29a86c5c8bcfe30914d42608daeab014000692712f480d50f38a0"
+        },
+        "QQQ": {
+          "source": "yahoo",
+          "rows": 5269,
+          "first": "2006-01-03",
+          "last": "2026-12-11",
+          "sha256": "a74b426a1c32fa4ae7d3eb6f44936125cc4486ebb5f71e32caeb342f1e800030"
+        },
+        "HYG": {
+          "source": "yahoo",
+          "rows": 4951,
+          "first": "2007-04-11",
+          "last": "2026-12-11",
+          "sha256": "ea40e2c774b0cd2afb58bb4b761e9e2ca31445d47c4db006dbf37049f600344c"
+        },
+        "IEF": {
+          "source": "yahoo",
+          "rows": 5269,
+          "first": "2006-01-03",
+          "last": "2026-12-11",
+          "sha256": "3119c628144678a7208d6958a45129b083beff3f36ed1e0e162da6b508b75e8e"
+        },
+        "RSP": {
+          "source": "yahoo",
+          "rows": 5269,
+          "first": "2006-01-03",
+          "last": "2026-12-11",
+          "sha256": "ab18af524065647ea6f2e919c4468821a7a0983d2c6c2f15fd6ae2dfeacb711e"
+        },
+        "VIX": {
+          "source": "cboe",
+          "rows": 5302,
+          "first": "2006-01-03",
+          "last": "2026-12-10",
+          "sha256": "0eae766755cf5f0c6aff7d666e26876547b8c0413e99b1735d3d7ca32669d15a"
+        },
+        "VIX3M": {
+          "source": "cboe",
+          "rows": 4335,
+          "first": "2009-09-18",
+          "last": "2026-12-11",
+          "sha256": "a1eaa2eb9fc6aa82ae453dd9d4c72a6e97ef6e184f33a8ad4a7e2949eda0c278"
+        }
+      },
+      "errors": {
+        "NFCI": "FRED_API_KEY not set"
+      }
+    },
+    "last_13_weeks": [
+      {
+        "week": "2026-09-18",
+        "v_trend": "1",
+        "v_vol_structure": "1",
+        "v_credit": "1",
+        "v_fin_conditions": "0",
+        "v_breadth": "-1",
+        "score": "2",
+        "regime": "risk_on",
+        "exposure_cap": "1.0",
+        "factors_missing": "1"
+      },
+      {
+        "week": "2026-09-25",
+        "v_trend": "1",
+        "v_vol_structure": "1",
+        "v_credit": "1",
+        "v_fin_conditions": "0",
+        "v_breadth": "-1",
+        "score": "2",
+        "regime": "risk_on",
+        "exposure_cap": "1.0",
+        "factors_missing": "1"
+      },
+      {
+        "week": "2026-10-02",
+        "v_trend": "1",
+        "v_vol_structure": "1",
+        "v_credit": "1",
+        "v_fin_conditions": "0",
+        "v_breadth": "-1",
+        "score": "2",
+        "regime": "risk_on",
+        "exposure_cap": "1.0",
+        "factors_missing": "1"
+      },
+      {
+        "week": "2026-10-09",
+        "v_trend": "1",
+        "v_vol_structure": "1",
+        "v_credit": "1",
+        "v_fin_conditions": "0",
+        "v_breadth": "-1",
+        "score": "2",
+        "regime": "risk_on",
+        "exposure_cap": "1.0",
+        "factors_missing": "1"
+      },
+      {
+        "week": "2026-10-16",
+        "v_trend": "1",
+        "v_vol_structure": "0",
+        "v_credit": "1",
+        "v_fin_conditions": "0",
+        "v_breadth": "0",
+        "score": "2",
+        "regime": "risk_on",
+        "exposure_cap": "1.0",
+        "factors_missing": "1"
+      },
+      {
+        "week": "2026-10-23",
+        "v_trend": "1",
+        "v_vol_structure": "0",
+        "v_credit": "0",
+        "v_fin_conditions": "0",
+        "v_breadth": "1",
+        "score": "2",
+        "regime": "risk_on",
+        "exposure_cap": "1.0",
+        "factors_missing": "1"
+      },
+      {
+        "week": "2026-10-30",
+        "v_trend": "1",
+        "v_vol_structure": "0",
+        "v_credit": "0",
+        "v_fin_conditions": "0",
+        "v_breadth": "1",
+        "score": "2",
+        "regime": "risk_on",
+        "exposure_cap": "1.0",
+        "factors_missing": "1"
+      },
+      {
+        "week": "2026-11-06",
+        "v_trend": "1",
+        "v_vol_structure": "-1",
+        "v_credit": "0",
+        "v_fin_conditions": "0",
+        "v_breadth": "1",
+        "score": "1",
+        "regime": "neutral",
+        "exposure_cap": "0.5",
+        "factors_missing": "1"
+      },
+      {
+        "week": "2026-11-13",
+        "v_trend": "1",
+        "v_vol_structure": "0",
+        "v_credit": "1",
+        "v_fin_conditions": "0",
+        "v_breadth": "1",
+        "score": "3",
+        "regime": "risk_on",
+        "exposure_cap": "1.0",
+        "factors_missing": "1"
+      },
+      {
+        "week": "2026-11-20",
+        "v_trend": "0",
+        "v_vol_structure": "-1",
+        "v_credit": "-1",
+        "v_fin_conditions": "0",
+        "v_breadth": "1",
+        "score": "-1",
+        "regime": "neutral",
+        "exposure_cap": "0.5",
+        "factors_missing": "1"
+      },
+      {
+        "week": "2026-11-27",
+        "v_trend": "0",
+        "v_vol_structure": "0",
+        "v_credit": "-1",
+        "v_fin_conditions": "0",
+        "v_breadth": "1",
+        "score": "0",
+        "regime": "neutral",
+        "exposure_cap": "0.5",
+        "factors_missing": "1"
+      },
+      {
+        "week": "2026-12-04",
+        "v_trend": "0",
+        "v_vol_structure": "0",
+        "v_credit": "0",
+        "v_fin_conditions": "0",
+        "v_breadth": "1",
+        "score": "1",
+        "regime": "neutral",
+        "exposure_cap": "0.5",
+        "factors_missing": "1"
+      },
+      {
+        "week": "2026-12-11",
+        "v_trend": "0",
+        "v_vol_structure": "-1",
+        "v_credit": "-1",
+        "v_fin_conditions": "0",
+        "v_breadth": "1",
+        "score": "-1",
+        "regime": "neutral",
+        "exposure_cap": "0.5",
+        "factors_missing": "1"
+      }
+    ]
+  }
+}
