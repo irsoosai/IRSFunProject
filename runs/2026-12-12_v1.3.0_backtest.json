@@ -1,0 +1,389 @@
+{
+  "kind": "backtest",
+  "asof": "2026-12-12",
+  "written_utc": "2026-12-12T00:00:19+00:00",
+  "code_commit": "61a24b5d503996c2f2d886ffefa223414ca46982",
+  "params_version": "1.3.0",
+  "params_sha256": "c48423ea562814060e7b4697fc0949f63c72728eb2c9ba573c09d18022e404d7",
+  "params": {
+    "version": "1.3.0",
+    "created": "2026-12-11",
+    "note": "Fixes from first real-data run: trailing (ratcheting) ATR stop, MES contracts sized on account capital, stops listed only for open positions. Everything else identical to 1.2.0.",
+    "account": {
+      "capital_usd": 100000,
+      "instruments": [
+        "SPY",
+        "QQQ",
+        "MES"
+      ],
+      "mes_proxy": "SPY",
+      "mes_multiplier_usd_per_spx_point": 5,
+      "spy_to_spx_ratio": 10,
+      "direction": "long_flat",
+      "mes_margin_per_contract_usd": 2767
+    },
+    "data": {
+      "start": "2006-01-01",
+      "yahoo_symbols": [
+        "SPY",
+        "QQQ",
+        "HYG",
+        "IEF",
+        "RSP"
+      ],
+      "cboe_symbols": [
+        "VIX",
+        "VIX3M"
+      ],
+      "fred_series": [
+        "NFCI",
+        "DTB3"
+      ],
+      "week_ends_on": "W-FRI",
+      "publication_lag_weeks": {
+        "NFCI": 1,
+        "DTB3": 0
+      },
+      "max_ffill_weeks": 2
+    },
+    "validation": {
+      "backtest_start": "2007-01-01",
+      "holdout_start": "2023-01-01",
+      "holdout_locked": true
+    },
+    "regime": {
+      "factors": {
+        "trend": {
+          "enabled": true,
+          "ma_weeks": 40,
+          "slope_lookback_weeks": 4
+        },
+        "vol_structure": {
+          "enabled": true,
+          "calm_below": 0.9,
+          "stress_above": 1.0
+        },
+        "credit": {
+          "enabled": true,
+          "roc_weeks": 13,
+          "bull_above": 0.0,
+          "bear_below": -0.02
+        },
+        "fin_conditions": {
+          "enabled": true,
+          "chg_weeks": 13,
+          "bear_level_above": 0.0,
+          "bear_chg_above": 0.15
+        },
+        "breadth": {
+          "enabled": true,
+          "ma_weeks": 26,
+          "bear_gap_below": -0.02
+        }
+      },
+      "buckets": {
+        "risk_on_min_score": 2,
+        "risk_off_max_score": -2
+      },
+      "exposure_cap": {
+        "risk_on": 1.0,
+        "neutral": 0.5,
+        "risk_off": 0.2
+      }
+    },
+    "signals": {
+      "instruments": [
+        "SPY",
+        "QQQ"
+      ],
+      "trend": {
+        "short_weeks": 13,
+        "long_weeks": 40,
+        "both_positive": 1.0,
+        "one_positive": 0.5,
+        "none_positive": 0.0
+      },
+      "pullback": {
+        "only_in_regime": "risk_on",
+        "high_lookback_weeks": 4,
+        "min_drop": 0.03,
+        "max_drop": 0.08,
+        "require_above_ma_weeks": 40
+      },
+      "blend": {
+        "mode": "weighted",
+        "trend": 0.7,
+        "pullback": 0.3,
+        "additive_bonus": 0.3,
+        "_modes": "weighted: 0.7*trend + 0.3*pullback (max 0.7 without a pullback). additive_capped: min(1, trend + bonus*pullback)"
+      }
+    },
+    "rotation": {
+      "roc_weeks": 13,
+      "band": 0.01,
+      "leader_share": 0.7,
+      "neutral_share": 0.5,
+      "reallocate_unused_share": true
+    },
+    "rebalance": {
+      "band": 0.05,
+      "always_honor_exits": true
+    },
+    "vehicles": {
+      "variants": [
+        "mes",
+        "etf"
+      ],
+      "mes_sleeve": "SPY",
+      "mes_point_value_usd": 5,
+      "spx_per_spy": 10,
+      "round": "floor",
+      "mes_round_on": "account_capital",
+      "_mes_round_note": "account_capital: contracts = floor(weight x capital_usd / notional), weight = contracts x notional / capital_usd. model_equity: 1.2.0 behaviour"
+    },
+    "risk": {
+      "vol_target_annual": 0.12,
+      "vol_lookback_days": 63,
+      "max_scale": 1.0,
+      "_vol_note": "scale = min(max_scale, vol_target / est portfolio vol); with max_scale 1.0 this only ever cuts exposure",
+      "atr_weeks": 14,
+      "stop_atr_mult": 2.5,
+      "stop_cooldown_weeks": 2,
+      "kill_switch": {
+        "max_drawdown": -0.12,
+        "resume_rule": "regime_risk_on",
+        "min_weeks_off": 4,
+        "_note": "live: kill event flags REVIEW REQUIRED on the dashboard; simulator resumes by rule so the backtest stays automatic"
+      },
+      "stop_type": "trailing",
+      "_stop_note": "trailing: stop = max(previous stop, highest close since entry - mult x ATR); never moves down. fixed: entry - mult x ATR (1.2.0 behaviour)"
+    },
+    "costs": {
+      "etf_bps_per_side": 5,
+      "mes_bps_per_side": 2
+    },
+    "cash": {
+      "enabled": true,
+      "series": "DTB3"
+    },
+    "simulation": {
+      "start": "2007-01-01",
+      "start_equity_usd": 100000,
+      "execution": "next_week_open",
+      "holding": "open_to_open"
+    },
+    "backtest": {
+      "crisis_windows": {
+        "gfc_2008": [
+          "2007-10-05",
+          "2009-03-13"
+        ],
+        "euro_2010": [
+          "2010-04-23",
+          "2010-07-02"
+        ],
+        "us_downgrade_2011": [
+          "2011-07-22",
+          "2011-10-07"
+        ],
+        "china_oil_2015": [
+          "2015-07-17",
+          "2016-02-12"
+        ],
+        "q4_2018": [
+          "2018-09-21",
+          "2018-12-28"
+        ],
+        "covid_2020": [
+          "2020-02-14",
+          "2020-04-03"
+        ],
+        "bear_2022": [
+          "2022-01-07",
+          "2022-10-14"
+        ]
+      },
+      "sensitivity_pct": 0.2,
+      "sensitivity_params": [
+        [
+          "regime.factors.trend.ma_weeks",
+          "int"
+        ],
+        [
+          "regime.factors.vol_structure.calm_below",
+          "float"
+        ],
+        [
+          "regime.factors.vol_structure.stress_above",
+          "float"
+        ],
+        [
+          "regime.factors.credit.roc_weeks",
+          "int"
+        ],
+        [
+          "regime.factors.credit.bear_below",
+          "float"
+        ],
+        [
+          "regime.factors.fin_conditions.chg_weeks",
+          "int"
+        ],
+        [
+          "regime.factors.breadth.ma_weeks",
+          "int"
+        ],
+        [
+          "signals.trend.short_weeks",
+          "int"
+        ],
+        [
+          "signals.trend.long_weeks",
+          "int"
+        ],
+        [
+          "signals.pullback.min_drop",
+          "float"
+        ],
+        [
+          "signals.pullback.max_drop",
+          "float"
+        ],
+        [
+          "rotation.roc_weeks",
+          "int"
+        ],
+        [
+          "rebalance.band",
+          "float"
+        ],
+        [
+          "risk.vol_target_annual",
+          "float"
+        ],
+        [
+          "risk.stop_atr_mult",
+          "float"
+        ],
+        [
+          "risk.atr_weeks",
+          "int"
+        ],
+        [
+          "risk.kill_switch.max_drawdown",
+          "float"
+        ]
+      ],
+      "cost_multipliers": [
+        2,
+        3
+      ],
+      "random_timing_runs": 200,
+      "monte_carlo": {
+        "paths": 5000,
+        "block_weeks": 8,
+        "seed": 42
+      },
+      "pass_criteria": {
+        "sharpe_min": 0.6,
+        "maxdd_ratio_to_spy_max": 0.5,
+        "sensitivity_sharpe_floor_ratio": 0.7,
+        "sharpe_at_2x_cost_min": 0.5,
+        "random_timing_percentile_min": 90,
+        "mc_p95_maxdd_floor": -0.25
+      }
+    }
+  },
+  "data_sha256": {
+    "DTB3": "5e5a39ef70479a343b8347f71ae8835b53ae2cdfa811c4bab6e06d36b24f72f8",
+    "HYG": "8179476e2a5b1271c81497262337cba9de7273aa631e5edd5e92900eaf1796dd",
+    "IEF": "fdbfc132473974d66077b8e5c00ff0b24d4987db2bd5c49543f2b29fec1f7e49",
+    "NFCI": "892aed8f451646b4892082d5bae95d9d89423103ef5e10f1d35572868c111996",
+    "QQQ": "37279cd762c65869834c94be4fcceedc775e8152d3c6e1000a332a2747640642",
+    "RSP": "e699a62767609c661fbc419226d7515b263611582410ba028d0c313b99d8f503",
+    "SPY": "3f3c5b9e40a2c93258ab65c2b5d1001bf2651afbe1f424406df8943a8d9c1941",
+    "VIX": "0eae766755cf5f0c6aff7d666e26876547b8c0413e99b1735d3d7ca32669d15a",
+    "VIX3M": "a1eaa2eb9fc6aa82ae453dd9d4c72a6e97ef6e184f33a8ad4a7e2949eda0c278"
+  },
+  "outputs": {
+    "verdict": "FAIL",
+    "headline": {
+      "mes": {
+        "cagr": 0.052632779581556655,
+        "vol": 0.06492944564808333,
+        "sharpe": 0.6915972901393231,
+        "max_dd": -0.09656180664193281,
+        "worst_week": -0.03509712195974923,
+        "best_week": 0.051562391282146125,
+        "years": 16.0,
+        "calmar": 0.5450682978284336,
+        "avg_exposure": 0.4136240802531875,
+        "pct_weeks_invested": 0.8333333333333334,
+        "turnover_per_year": 6.601780594788384
+      },
+      "etf": {
+        "cagr": 0.0506896217933932,
+        "vol": 0.06776488495794881,
+        "sharpe": 0.6382012694584148,
+        "max_dd": -0.10381194286891937,
+        "worst_week": -0.035105227180966425,
+        "best_week": 0.033173726251571445,
+        "years": 16.0,
+        "calmar": 0.48828314346642815,
+        "avg_exposure": 0.4442634478595182,
+        "pct_weeks_invested": 0.8357314148681055,
+        "turnover_per_year": 6.5081020450640565
+      },
+      "spy_buy_hold": {
+        "cagr": 0.08523140505896021,
+        "vol": 0.18560479491168919,
+        "sharpe": 0.48850750509365315,
+        "max_dd": -0.5523464224560376,
+        "worst_week": -0.12393831112276354,
+        "best_week": 0.1325972884014257,
+        "years": 16.0,
+        "calmar": 0.15430787924718378,
+        "avg_exposure": 1.0,
+        "pct_weeks_invested": 1.0
+      }
+    },
+    "checklist": [
+      {
+        "check": "sharpe",
+        "value": 0.6382,
+        "rule": ">= 0.6",
+        "pass": true
+      },
+      {
+        "check": "max_dd vs SPY",
+        "value": 0.1879,
+        "rule": "<= 0.5 of SPY's",
+        "pass": true
+      },
+      {
+        "check": "sensitivity worst sharpe ratio",
+        "value": 0.9468,
+        "rule": ">= 0.7",
+        "pass": true
+      },
+      {
+        "check": "sharpe at 2x costs",
+        "value": 0.5977,
+        "rule": ">= 0.5",
+        "pass": true
+      },
+      {
+        "check": "random-timing percentile",
+        "value": 16.5,
+        "rule": ">= 90",
+        "pass": false
+      },
+      {
+        "check": "MC 95% worst max_dd",
+        "value": -0.2136,
+        "rule": ">= -0.25",
+        "pass": true
+      }
+    ]
+  }
+}
