@@ -8,6 +8,8 @@ Timing (decision week t, execution bar t+1):
   * Stop check during bar t+1: if its low <= stop, exit at min(open, stop),
     the rest of the period is cash, and the instrument sits out stop_cooldown_weeks.
   * Equity after the period feeds the kill switch, which acts at the next decision.
+    Resume: after min_weeks_off when regime is risk_on (resume_rule regime_risk_on)
+    or when SPY closes above its ma_weeks average (resume_rule spy_above_ma, v1.5.0+).
 
 Per-decision pipeline:
   layer-2 target -> x portfolio vol scale -> stop cooldown / kill switch -> 5% band
@@ -48,6 +50,11 @@ def simulate(panel, reg, tg, cov, atr, cash_rate, params, variant="etf"):
     prev_contracts = 0
     idx = tg.index
     rows, events = [], []
+    if ks.get("resume_rule") == "spy_above_ma":
+        _c = panel["SPY_close"].reindex(idx)
+        spy_ok = (_c > _c.rolling(ks["ma_weeks"], min_periods=ks["ma_weeks"]).mean())
+    else:
+        spy_ok = None
     cov = cov.reindex(idx)
     cash_rate = cash_rate.reindex(idx).ffill().fillna(0.0) if len(cash_rate) else pd.Series(0.0, index=idx)
 
@@ -139,8 +146,9 @@ def simulate(panel, reg, tg, cov, atr, cash_rate, params, variant="etf"):
         if not killed and dd <= ks["max_drawdown"]:
             killed, killed_at = True, t + 1
             events.append({"week": str(b.date()), "event": "kill_switch", "drawdown": round(dd, 4)})
-        elif killed and (t + 1 - killed_at) >= ks["min_weeks_off"] and \
-                reg["regime"].iloc[t + 1] == "risk_on":
+        elif killed and (t + 1 - killed_at) >= ks["min_weeks_off"] and (
+                bool(spy_ok.iloc[t + 1]) if spy_ok is not None
+                else reg["regime"].iloc[t + 1] == "risk_on"):
             killed, peak = False, eq
             events.append({"week": str(b.date()), "event": "resume"})
 

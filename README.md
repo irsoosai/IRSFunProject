@@ -24,11 +24,13 @@ Decisions are made on Friday's close and executed at Monday's open.
 Score = sum of votes (-5..+5). Score >= 2 is risk_on (cap 100%), <= -2 is risk_off (cap 20%), otherwise neutral (cap 50%).
 A factor with missing data votes 0.
 
-## Current design (v1.4.0): regime overlay
+## Current design (v1.5.0): risk overlay
 
-After v1.3.0 failed the random-timing check, the signal layer was switched off (`signals.mode = regime_overlay`) and rotation fixed at 50/50.
-Exposure = regime cap (100% / 50% / 20%) x vol cap, split 50/50 SPY/QQQ, with trailing stops, kill switch, band, costs and cash yield unchanged.
-The signal code below is kept and can be switched back on in a later params version.
+Design history: v1.3.0 (signals) and v1.4.0 (regime overlay) both failed the random-timing check; ablations showed the
+vol cap and trailing stops carried the edge. v1.5.0 holds a 100% target, 50/50 SPY/QQQ, and lets the 12% vol cap and the
+trailing ATR stops cut exposure. The regime score is still computed and shown, but does not change exposure.
+Kill switch: -20% catastrophe backstop, resumes after >= 4 weeks once SPY closes above its 40-week average.
+Redesign rounds used: 2 of 3.
 
 ## Signals (v1.1.0 - v1.3.0)
 
@@ -69,6 +71,7 @@ with full detail in `report_v<ver>.json` and equity curves in `equity_v<ver>.csv
 
 - Development period only: data from `validation.holdout_start` (2023-01-01) onward is deleted before the run.
 - The holdout can only be run from a params version with `holdout_locked: false`, which must be logged in CHANGELOG.md.
+- Random-timing check (v1.5.0+): the strategy's own weekly exposure series is circularly shifted 200 times; the real timing must beat 90% of shifts.
 - Pass criteria (all must pass): Sharpe >= 0.6; max DD <= half of SPY's; every +-20% parameter change keeps >= 70% of base Sharpe;
   Sharpe >= 0.5 at 2x costs; beats >= 90% of random-timing runs; Monte Carlo 95% worst max DD >= -25%.
 - Ablations remove one component at a time (regime, pullback, rotation, vol cap, stops, kill switch, band) to show what each adds.

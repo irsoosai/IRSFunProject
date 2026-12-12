@@ -205,6 +205,8 @@ def random_timing(res, params, base_sharpe):
     pe = _etf_only(params)
     valid = tg[[f"score_{s}" for s in syms]].notna().all(axis=1)
     sharpes = []
+    if mode == "exposure":
+        return _random_exposure(res, pe, base_sharpe, n, rng)
     for _ in range(n):
         t2, r2 = tg.copy(), reg
         if mode == "regime":
@@ -223,6 +225,35 @@ def random_timing(res, params, base_sharpe):
     return {"runs": n, "scrambled": mode, "strategy_sharpe": base_sharpe,
             "random_sharpe_p50": float(np.median(sh)), "random_sharpe_p90": float(np.percentile(sh, 90)),
             "percentile_of_strategy": float((sh < base_sharpe).mean() * 100)}
+
+
+def _random_exposure(res, params, base_sharpe, n, rng):
+    """Circularly shift the strategy's realized weights (one offset for all
+    instruments), rebuild weekly returns from open-to-open asset returns, cash
+    yield and the same per-side costs on the shifted turnover."""
+    h = res["sims"]["etf"][0]
+    syms = params["signals"]["instruments"]
+    W = h[[f"w_{s}" for s in syms]].to_numpy()
+    R = np.column_stack([bench_returns(res["panel"], h.index, s).to_numpy() for s in syms])
+    c = res["cash"].reindex(h.index).fillna(0.0).to_numpy()
+    bps = params["costs"]["etf_bps_per_side"] / 1e4
+
+    def returns(Wx):
+        cost = np.abs(np.diff(Wx, axis=0, prepend=Wx[:1] * 0)).sum(axis=1) * bps
+        return (Wx * R).sum(axis=1) + (1 - Wx.sum(axis=1)).clip(min=0) * c - cost
+
+    cash_s = pd.Series(c, index=h.index)
+    recon = metrics(pd.Series(returns(W), index=h.index), cash_s).get("sharpe", 0.0)
+    sh = []
+    for _ in range(n):
+        k = rng.integers(26, len(W) - 26)
+        sh.append(metrics(pd.Series(returns(np.roll(W, k, axis=0)), index=h.index), cash_s).get("sharpe", 0.0))
+    sh = np.array(sh)
+    return {"runs": n, "scrambled": "exposure", "strategy_sharpe": base_sharpe,
+            "strategy_sharpe_reconstructed": float(recon),
+            "random_sharpe_p50": float(np.median(sh)), "random_sharpe_p90": float(np.percentile(sh, 90)),
+            "percentile_of_strategy": float((sh < base_sharpe).mean() * 100),
+            "percentile_reconstructed": float((sh < recon).mean() * 100)}
 
 
 def monte_carlo(ret, params):
@@ -374,7 +405,9 @@ def to_markdown(rep):
     L += ["", "## Random-timing benchmark", "",
           f"{rt['runs']} runs with {rt['scrambled']} timing scrambled. Strategy Sharpe {rt['strategy_sharpe']:.2f}; "
           f"random median {rt['random_sharpe_p50']:.2f}, 90th pct {rt['random_sharpe_p90']:.2f}. "
-          f"Strategy beats {rt['percentile_of_strategy']:.0f}% of random runs.",
+          f"Strategy beats {rt['percentile_of_strategy']:.0f}% of random runs."
+          + (f" Reconstructed from weights without stop fills: Sharpe {rt['strategy_sharpe_reconstructed']:.2f}, "
+             f"beats {rt['percentile_reconstructed']:.0f}%." if "strategy_sharpe_reconstructed" in rt else ""),
           "", "## Monte Carlo (block bootstrap of weekly returns)", "",
           f"{mc['paths']} paths, {mc['block_weeks']}-week blocks. Max DD median {_pct(mc['max_dd_p50'])}, "
           f"95% worst {_pct(mc['max_dd_p95_worst'])}, 99% worst {_pct(mc['max_dd_p99_worst'])}. "
