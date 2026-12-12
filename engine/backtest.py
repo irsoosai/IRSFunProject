@@ -126,6 +126,33 @@ def per_year(h, bench, cash):
     return rows
 
 
+def holdout_section(h, bench, cash, hs, params):
+    """Metrics for the holdout weeks only, judged by backtest.holdout_criteria."""
+    hh = h.loc[h.index >= hs]
+    w = hh[[c for c in hh.columns if c.startswith("w_")]]
+    strat = metrics(hh["ret"], cash, w.sum(axis=1), w)
+    b = bench.reindex(hh.index)
+    a = strat["avg_exposure"]
+    c = cash.reindex(hh.index).fillna(0.0)
+    spy = metrics(b, cash, pd.Series(1.0, index=hh.index))
+    matched = metrics(a * b + (1 - a) * c, cash, pd.Series(a, index=hh.index))
+    cash_cagr = float((1 + c).prod() ** (52 / len(c)) - 1)
+    cr = params["backtest"]["holdout_criteria"]
+    checks = [
+        {"check": "holdout max_dd", "value": round(strat["max_dd"], 4), "rule": f">= {cr['max_dd_floor']}",
+         "pass": strat["max_dd"] >= cr["max_dd_floor"]},
+        {"check": "holdout sharpe", "value": round(strat["sharpe"], 4), "rule": f">= {cr['sharpe_min']}",
+         "pass": strat["sharpe"] >= cr["sharpe_min"]},
+        {"check": "holdout cagr vs cash", "value": round(strat["cagr"] - cash_cagr, 4), "rule": "> 0",
+         "pass": strat["cagr"] > cash_cagr},
+    ]
+    return {"start": str(hh.index[0].date()), "end": str(hh.index[-1].date()),
+            "strategy": strat, "spy_buy_hold": spy, "spy_matched_exposure": matched,
+            "cash_cagr": cash_cagr, "checklist": checks,
+            "verdict": "PASS" if all(x["pass"] for x in checks) else "FAIL",
+            "per_year": per_year(hh, b, cash)}
+
+
 def crisis(h, bench, windows):
     out = {}
     for name, (a, b) in windows.items():
@@ -219,7 +246,8 @@ def random_timing(res, params, base_sharpe):
                 v = t2.loc[valid, f"score_{s}"].to_numpy()
                 t2.loc[valid, f"score_{s}"] = np.roll(v, rng.integers(26, len(v) - 26))
         t2 = finalize_targets(t2, r2, pe)
-        h = simulate(res["panel"], r2, t2, res["cov"], res["atr"], res["cash"], pe, "etf")[0]
+        h = simulate(res["panel"], r2, t2, res["cov"], res["atr"], res["cash"], pe, "etf",
+                     daily=res.get("daily"))[0]
         sharpes.append(_strat(h, res["cash"]).get("sharpe", 0.0))
     sh = np.array(sharpes)
     return {"runs": n, "scrambled": mode, "strategy_sharpe": base_sharpe,
@@ -303,6 +331,8 @@ def run_backtest(raw, params, holdout=False, quick=False):
     if holdout and v.get("holdout_locked", True):
         raise SystemExit("holdout is locked in this params file; create a new version with "
                          "validation.holdout_locked=false and log it in CHANGELOG.md")
+    if holdout and "holdout_criteria" not in params.get("backtest", {}):
+        raise SystemExit("holdout run needs backtest.holdout_criteria fixed in the params file first")
     hs = pd.Timestamp(v["holdout_start"])
     if holdout:
         asof = max(df.index.max() for df in raw.values())
@@ -349,6 +379,8 @@ def run_backtest(raw, params, holdout=False, quick=False):
     }
     rep["checklist"] = checklist(rep, params)
     rep["verdict"] = "PASS" if all(c["pass"] for c in rep["checklist"]) else "FAIL"
+    if holdout:
+        rep["holdout"] = holdout_section(h, bench, cash, hs, params)
     curves = pd.DataFrame({f"equity_{k}": s["equity"] for k, s in sims.items()})
     curves["equity_spy_buy_hold"] = params["simulation"]["start_equity_usd"] * (1 + bench).cumprod()
     return rep, curves
@@ -361,7 +393,25 @@ def _pct(x):
 def to_markdown(rep):
     L = [f"# Backtest report - params v{rep['params_version']}",
          f"Period {rep['period']['start']} to {rep['period']['end']}; holdout included: "
-         f"{rep['period']['holdout_included']}", "", f"## Verdict: {rep['verdict']}", "",
+         f"{rep['period']['holdout_included']}", ""]
+    if "holdout" in rep:
+        ho = rep["holdout"]
+        L += [f"## HOLDOUT {ho['start']} to {ho['end']}: {ho['verdict']}", "",
+              "| Check | Value | Rule | Pass |", "|---|---|---|---|"]
+        for c in ho["checklist"]:
+            L.append(f"| {c['check']} | {c['value']} | {c['rule']} | {'yes' if c['pass'] else 'NO'} |")
+        L += ["", "| Holdout | CAGR | Vol | Sharpe | Max DD | Avg exposure |", "|---|---|---|---|---|---|"]
+        for k in ("strategy", "spy_buy_hold", "spy_matched_exposure"):
+            m = ho[k]
+            L.append(f"| {k} | {_pct(m['cagr'])} | {_pct(m['vol'])} | {m['sharpe']:.2f} | "
+                     f"{_pct(m['max_dd'])} | {_pct(m.get('avg_exposure'))} |")
+        L += [f"", f"Cash (T-bill) CAGR over holdout: {_pct(ho['cash_cagr'])}", "",
+              "| Year | Strategy | SPY | Strategy DD | SPY DD | Avg exposure |", "|---|---|---|---|---|---|"]
+        for r in ho["per_year"]:
+            L.append(f"| {r['year']} | {_pct(r['strategy'])} | {_pct(r['spy'])} | {_pct(r['strategy_max_dd'])} | "
+                     f"{_pct(r['spy_max_dd'])} | {_pct(r['avg_exposure'])} |")
+        L += ["", "The sections below cover the FULL period (development + holdout).", ""]
+    L += [f"## Verdict (full-period checks): {rep['verdict']}", "",
          "| Check | Value | Rule | Pass |", "|---|---|---|---|"]
     for c in rep["checklist"]:
         L.append(f"| {c['check']} | {c['value']} | {c['rule']} | {'yes' if c['pass'] else 'NO'} |")

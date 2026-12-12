@@ -53,6 +53,22 @@ def test_report_structure(ctx):
 def test_unlocked_holdout_runs(ctx):
     params, raw = ctx
     params["validation"]["holdout_locked"] = False
+    with pytest.raises(SystemExit):
+        run_backtest(raw, params, holdout=True, quick=True)  # no criteria yet
+    params["backtest"]["holdout_criteria"] = {"max_dd_floor": -0.25, "sharpe_min": 0.36, "cagr_above_cash": True}
     rep, _ = run_backtest(raw, params, holdout=True, quick=True)
     assert rep["period"]["holdout_included"] is True
     assert rep["period"]["end"] > "2013-01-01"
+
+
+def test_holdout_section(ctx):
+    params, raw = ctx
+    params["validation"]["holdout_locked"] = False
+    params["backtest"]["holdout_criteria"] = {"max_dd_floor": -0.25, "sharpe_min": 0.36, "cagr_above_cash": True}
+    rep, _ = run_backtest(raw, params, holdout=True, quick=True)
+    ho = rep["holdout"]
+    assert ho["start"] >= "2013-01-01"
+    assert len(ho["checklist"]) == 3 and ho["verdict"] in ("PASS", "FAIL")
+    md = to_markdown(rep)
+    assert "## HOLDOUT" in md
+    md.encode("ascii")
