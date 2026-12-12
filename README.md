@@ -24,7 +24,13 @@ Decisions are made on Friday's close and executed at Monday's open.
 Score = sum of votes (-5..+5). Score >= 2 is risk_on (cap 100%), <= -2 is risk_off (cap 20%), otherwise neutral (cap 50%).
 A factor with missing data votes 0.
 
-## Signals (v1.1.0)
+## Current design (v1.4.0): regime overlay
+
+After v1.3.0 failed the random-timing check, the signal layer was switched off (`signals.mode = regime_overlay`) and rotation fixed at 50/50.
+Exposure = regime cap (100% / 50% / 20%) x vol cap, split 50/50 SPY/QQQ, with trailing stops, kill switch, band, costs and cash yield unchanged.
+The signal code below is kept and can be switched back on in a later params version.
+
+## Signals (v1.1.0 - v1.3.0)
 
 | Step | Rule |
 |---|---|

@@ -24,6 +24,7 @@ from .config import ROOT, load_params
 from .data import STORE, load_store, store_fingerprint
 from .pipeline import build
 from .runlog import write_run
+from .regime import apply_buckets
 from .signals import finalize_targets
 from .sim import simulate
 
@@ -189,26 +190,37 @@ def cost_stress(raw, params, asof):
 
 
 def random_timing(res, params, base_sharpe):
-    """Keep regime caps, rotation shares and all risk rules; circularly shift each
-    instrument's signal score by a random offset. This keeps how often and how long
-    the signals are on, but destroys their timing."""
-    n = params["backtest"]["random_timing_runs"]
-    rng = np.random.default_rng(params["backtest"]["monte_carlo"]["seed"])
+    """Scramble the timing of whatever decides exposure, keep everything else.
+
+    target = signals : circularly shift each instrument's signal score (v1.3.0).
+    target = regime  : circularly shift the regime score, then re-bucket (v1.4.0+).
+    A circular shift keeps how often and how long each state lasts but destroys
+    its alignment with the market."""
+    bt = params["backtest"]
+    n = bt["random_timing_runs"]
+    mode = bt.get("random_timing_target", "signals")
+    rng = np.random.default_rng(bt["monte_carlo"]["seed"])
     tg, reg = res["tg"], res["reg"]
     syms = params["signals"]["instruments"]
     pe = _etf_only(params)
     valid = tg[[f"score_{s}" for s in syms]].notna().all(axis=1)
     sharpes = []
     for _ in range(n):
-        t2 = tg.copy()
-        for s in syms:
-            v = t2.loc[valid, f"score_{s}"].to_numpy()
-            t2.loc[valid, f"score_{s}"] = np.roll(v, rng.integers(26, len(v) - 26))
-        t2 = finalize_targets(t2, reg, pe)
-        h = simulate(res["panel"], reg, t2, res["cov"], res["atr"], res["cash"], pe, "etf")[0]
+        t2, r2 = tg.copy(), reg
+        if mode == "regime":
+            r2 = reg.copy()
+            v = r2.loc[valid, "score"].to_numpy()
+            r2.loc[valid, "score"] = np.roll(v, rng.integers(26, len(v) - 26))
+            r2 = apply_buckets(r2, pe)
+        else:
+            for s in syms:
+                v = t2.loc[valid, f"score_{s}"].to_numpy()
+                t2.loc[valid, f"score_{s}"] = np.roll(v, rng.integers(26, len(v) - 26))
+        t2 = finalize_targets(t2, r2, pe)
+        h = simulate(res["panel"], r2, t2, res["cov"], res["atr"], res["cash"], pe, "etf")[0]
         sharpes.append(_strat(h, res["cash"]).get("sharpe", 0.0))
     sh = np.array(sharpes)
-    return {"runs": n, "strategy_sharpe": base_sharpe,
+    return {"runs": n, "scrambled": mode, "strategy_sharpe": base_sharpe,
             "random_sharpe_p50": float(np.median(sh)), "random_sharpe_p90": float(np.percentile(sh, 90)),
             "percentile_of_strategy": float((sh < base_sharpe).mean() * 100)}
 
@@ -279,6 +291,9 @@ def run_backtest(raw, params, holdout=False, quick=False):
     bench = bench_returns(panel, h.index)
     head = {k: _strat(s, cash) for k, s in sims.items()}
     head["spy_buy_hold"] = metrics(bench, cash, pd.Series(1.0, index=h.index))
+    a = head["etf"]["avg_exposure"]
+    matched = a * bench + (1 - a) * cash.reindex(h.index).fillna(0.0)
+    head["spy_matched_exposure"] = metrics(matched, cash, pd.Series(a, index=h.index))
     base_sh = head["etf"]["sharpe"]
 
     alt = copy.deepcopy(params)
@@ -293,8 +308,9 @@ def run_backtest(raw, params, holdout=False, quick=False):
         "per_year": per_year(h, bench, cash),
         "crisis": crisis(h, bench, params["backtest"]["crisis_windows"]),
         "ablations": ablations(raw, params, asof),
-        "blend_modes": {params["signals"]["blend"]["mode"]: head["etf"],
-                        alt["signals"]["blend"]["mode"]: _run_etf(raw, alt, asof)[0]},
+        "blend_modes": ({} if params["signals"].get("mode") == "regime_overlay" else
+                        {params["signals"]["blend"]["mode"]: head["etf"],
+                         alt["signals"]["blend"]["mode"]: _run_etf(raw, alt, asof)[0]}),
         "sensitivity": sensitivity(raw, params, asof, base_sh),
         "cost_stress": cost_stress(raw, params, asof),
         "random_timing": random_timing(res, params, base_sh),
@@ -318,7 +334,9 @@ def to_markdown(rep):
          "| Check | Value | Rule | Pass |", "|---|---|---|---|"]
     for c in rep["checklist"]:
         L.append(f"| {c['check']} | {c['value']} | {c['rule']} | {'yes' if c['pass'] else 'NO'} |")
-    L += ["", "## Headline", "", "| | CAGR | Vol | Sharpe | Max DD | Calmar | Avg exposure | Turnover/yr |",
+    L += ["", "## Headline", "",
+          "spy_matched_exposure = SPY at the strategy's average exposure, rest in T-bills (no timing).", "",
+          "| | CAGR | Vol | Sharpe | Max DD | Calmar | Avg exposure | Turnover/yr |",
           "|---|---|---|---|---|---|---|---|"]
     for k, m in rep["headline"].items():
         cal = "n/a" if m.get("calmar") is None else f"{m['calmar']:.2f}"
@@ -331,9 +349,10 @@ def to_markdown(rep):
           f"{rep['headline']['etf']['sharpe']:.2f} | {_pct(rep['headline']['etf']['max_dd'])} |"]
     for k, m in rep["ablations"].items():
         L.append(f"| {k} | {_pct(m['cagr'])} | {m['sharpe']:.2f} | {_pct(m['max_dd'])} |")
-    L += ["", "## Blend modes", "", "| Mode | CAGR | Sharpe | Max DD |", "|---|---|---|---|"]
-    for k, m in rep["blend_modes"].items():
-        L.append(f"| {k} | {_pct(m['cagr'])} | {m['sharpe']:.2f} | {_pct(m['max_dd'])} |")
+    if rep["blend_modes"]:
+        L += ["", "## Blend modes", "", "| Mode | CAGR | Sharpe | Max DD |", "|---|---|---|---|"]
+        for k, m in rep["blend_modes"].items():
+            L.append(f"| {k} | {_pct(m['cagr'])} | {m['sharpe']:.2f} | {_pct(m['max_dd'])} |")
     L += ["", "## Crisis windows", "", "| Window | Strategy | SPY | Strategy max DD | SPY max DD |",
           "|---|---|---|---|---|"]
     for k, c in rep["crisis"].items():
@@ -353,7 +372,7 @@ def to_markdown(rep):
         L.append(f"- costs {k}: CAGR {_pct(m['cagr'])}, Sharpe {m['sharpe']:.2f}")
     rt, mc = rep["random_timing"], rep["monte_carlo"]
     L += ["", "## Random-timing benchmark", "",
-          f"{rt['runs']} runs with signal timing scrambled. Strategy Sharpe {rt['strategy_sharpe']:.2f}; "
+          f"{rt['runs']} runs with {rt['scrambled']} timing scrambled. Strategy Sharpe {rt['strategy_sharpe']:.2f}; "
           f"random median {rt['random_sharpe_p50']:.2f}, 90th pct {rt['random_sharpe_p90']:.2f}. "
           f"Strategy beats {rt['percentile_of_strategy']:.0f}% of random runs.",
           "", "## Monte Carlo (block bootstrap of weekly returns)", "",

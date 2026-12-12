@@ -67,10 +67,7 @@ def compute_regime(feat: pd.DataFrame, params: dict) -> pd.DataFrame:
         out[f"v_{name}"] = fn(feat, cfg)
         active.append(name)
     out["score"] = out[[f"v_{n}" for n in active]].sum(axis=1)
-    b = rp["buckets"]
-    out["regime"] = np.where(out["score"] >= b["risk_on_min_score"], "risk_on",
-                             np.where(out["score"] <= b["risk_off_max_score"], "risk_off", "neutral"))
-    out["exposure_cap"] = out["regime"].map(rp["exposure_cap"]).astype(float)
+    out = apply_buckets(out, params)
     out["factors_missing"] = _missing_count(feat, out.index)
     return out
 
@@ -79,3 +76,14 @@ def _missing_count(feat, idx):
     need = ["spy", "vix_term", "credit", "nfci", "breadth"]
     have = [c for c in need if c in feat]
     return feat.reindex(idx)[have].isna().sum(axis=1).astype(int)
+
+
+def apply_buckets(out: pd.DataFrame, params: dict) -> pd.DataFrame:
+    """score -> regime label -> exposure cap (also used by the random-timing benchmark)."""
+    rp = params["regime"]
+    b = rp["buckets"]
+    out = out.copy()
+    out["regime"] = np.where(out["score"] >= b["risk_on_min_score"], "risk_on",
+                             np.where(out["score"] <= b["risk_off_max_score"], "risk_off", "neutral"))
+    out["exposure_cap"] = out["regime"].map(rp["exposure_cap"]).astype(float)
+    return out

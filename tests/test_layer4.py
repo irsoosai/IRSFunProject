@@ -41,7 +41,7 @@ def test_report_structure(ctx):
     rep, curves = run_backtest(raw, params, quick=True)
     assert rep["verdict"] in ("PASS", "FAIL")
     assert len(rep["checklist"]) == 6
-    assert set(rep["headline"]) == {"etf", "mes", "spy_buy_hold"}
+    assert set(rep["headline"]) == {"etf", "mes", "spy_buy_hold", "spy_matched_exposure"}
     assert set(rep["ablations"]) >= {"no_regime", "no_stops", "no_kill_switch"}
     assert len(rep["blend_modes"]) == 2
     assert {"equity_etf", "equity_mes", "equity_spy_buy_hold"} <= set(curves.columns)

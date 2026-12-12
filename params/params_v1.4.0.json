@@ -1,0 +1,290 @@
+{
+  "version": "1.4.0",
+  "created": "2026-12-11",
+  "note": "Redesign round 1 of 3 (after v1.3.0 failed the random-timing check). Regime overlay: signal layer off (score = 1), fixed 50/50 SPY/QQQ, exposure = regime cap; risk layer unchanged. Random benchmark now scrambles regime timing.",
+  "account": {
+    "capital_usd": 100000,
+    "instruments": [
+      "SPY",
+      "QQQ",
+      "MES"
+    ],
+    "mes_proxy": "SPY",
+    "mes_multiplier_usd_per_spx_point": 5,
+    "spy_to_spx_ratio": 10,
+    "direction": "long_flat",
+    "mes_margin_per_contract_usd": 2767
+  },
+  "data": {
+    "start": "2006-01-01",
+    "yahoo_symbols": [
+      "SPY",
+      "QQQ",
+      "HYG",
+      "IEF",
+      "RSP"
+    ],
+    "cboe_symbols": [
+      "VIX",
+      "VIX3M"
+    ],
+    "fred_series": [
+      "NFCI",
+      "DTB3"
+    ],
+    "week_ends_on": "W-FRI",
+    "publication_lag_weeks": {
+      "NFCI": 1,
+      "DTB3": 0
+    },
+    "max_ffill_weeks": 2
+  },
+  "validation": {
+    "backtest_start": "2007-01-01",
+    "holdout_start": "2023-01-01",
+    "holdout_locked": true
+  },
+  "regime": {
+    "factors": {
+      "trend": {
+        "enabled": true,
+        "ma_weeks": 40,
+        "slope_lookback_weeks": 4
+      },
+      "vol_structure": {
+        "enabled": true,
+        "calm_below": 0.9,
+        "stress_above": 1.0
+      },
+      "credit": {
+        "enabled": true,
+        "roc_weeks": 13,
+        "bull_above": 0.0,
+        "bear_below": -0.02
+      },
+      "fin_conditions": {
+        "enabled": true,
+        "chg_weeks": 13,
+        "bear_level_above": 0.0,
+        "bear_chg_above": 0.15
+      },
+      "breadth": {
+        "enabled": true,
+        "ma_weeks": 26,
+        "bear_gap_below": -0.02
+      }
+    },
+    "buckets": {
+      "risk_on_min_score": 2,
+      "risk_off_max_score": -2
+    },
+    "exposure_cap": {
+      "risk_on": 1.0,
+      "neutral": 0.5,
+      "risk_off": 0.2
+    }
+  },
+  "signals": {
+    "instruments": [
+      "SPY",
+      "QQQ"
+    ],
+    "trend": {
+      "short_weeks": 13,
+      "long_weeks": 40,
+      "both_positive": 1.0,
+      "one_positive": 0.5,
+      "none_positive": 0.0
+    },
+    "pullback": {
+      "only_in_regime": "risk_on",
+      "high_lookback_weeks": 4,
+      "min_drop": 0.03,
+      "max_drop": 0.08,
+      "require_above_ma_weeks": 40
+    },
+    "blend": {
+      "mode": "weighted",
+      "trend": 0.7,
+      "pullback": 0.3,
+      "additive_bonus": 0.3,
+      "_modes": "weighted: 0.7*trend + 0.3*pullback (max 0.7 without a pullback). additive_capped: min(1, trend + bonus*pullback)"
+    },
+    "mode": "regime_overlay",
+    "_mode_note": "regime_overlay: score = 1.0 for every instrument (trend/pullback still computed for display only). signals: v1.3.0 behaviour"
+  },
+  "rotation": {
+    "roc_weeks": 13,
+    "band": 0.01,
+    "leader_share": 0.5,
+    "neutral_share": 0.5,
+    "reallocate_unused_share": true,
+    "_note": "leader_share 0.5 = fixed 50/50 (rotation off)"
+  },
+  "rebalance": {
+    "band": 0.05,
+    "always_honor_exits": true
+  },
+  "vehicles": {
+    "variants": [
+      "mes",
+      "etf"
+    ],
+    "mes_sleeve": "SPY",
+    "mes_point_value_usd": 5,
+    "spx_per_spy": 10,
+    "round": "floor",
+    "mes_round_on": "account_capital",
+    "_mes_round_note": "account_capital: contracts = floor(weight x capital_usd / notional), weight = contracts x notional / capital_usd. model_equity: 1.2.0 behaviour"
+  },
+  "risk": {
+    "vol_target_annual": 0.12,
+    "vol_lookback_days": 63,
+    "max_scale": 1.0,
+    "_vol_note": "scale = min(max_scale, vol_target / est portfolio vol); with max_scale 1.0 this only ever cuts exposure",
+    "atr_weeks": 14,
+    "stop_atr_mult": 2.5,
+    "stop_cooldown_weeks": 2,
+    "kill_switch": {
+      "max_drawdown": -0.12,
+      "resume_rule": "regime_risk_on",
+      "min_weeks_off": 4,
+      "_note": "live: kill event flags REVIEW REQUIRED on the dashboard; simulator resumes by rule so the backtest stays automatic"
+    },
+    "stop_type": "trailing",
+    "_stop_note": "trailing: stop = max(previous stop, highest close since entry - mult x ATR); never moves down. fixed: entry - mult x ATR (1.2.0 behaviour)"
+  },
+  "costs": {
+    "etf_bps_per_side": 5,
+    "mes_bps_per_side": 2
+  },
+  "cash": {
+    "enabled": true,
+    "series": "DTB3"
+  },
+  "simulation": {
+    "start": "2007-01-01",
+    "start_equity_usd": 100000,
+    "execution": "next_week_open",
+    "holding": "open_to_open"
+  },
+  "backtest": {
+    "crisis_windows": {
+      "gfc_2008": [
+        "2007-10-05",
+        "2009-03-13"
+      ],
+      "euro_2010": [
+        "2010-04-23",
+        "2010-07-02"
+      ],
+      "us_downgrade_2011": [
+        "2011-07-22",
+        "2011-10-07"
+      ],
+      "china_oil_2015": [
+        "2015-07-17",
+        "2016-02-12"
+      ],
+      "q4_2018": [
+        "2018-09-21",
+        "2018-12-28"
+      ],
+      "covid_2020": [
+        "2020-02-14",
+        "2020-04-03"
+      ],
+      "bear_2022": [
+        "2022-01-07",
+        "2022-10-14"
+      ]
+    },
+    "sensitivity_pct": 0.2,
+    "sensitivity_params": [
+      [
+        "regime.factors.trend.ma_weeks",
+        "int"
+      ],
+      [
+        "regime.factors.vol_structure.calm_below",
+        "float"
+      ],
+      [
+        "regime.factors.vol_structure.stress_above",
+        "float"
+      ],
+      [
+        "regime.factors.credit.roc_weeks",
+        "int"
+      ],
+      [
+        "regime.factors.credit.bear_below",
+        "float"
+      ],
+      [
+        "regime.factors.fin_conditions.chg_weeks",
+        "int"
+      ],
+      [
+        "regime.factors.breadth.ma_weeks",
+        "int"
+      ],
+      [
+        "rebalance.band",
+        "float"
+      ],
+      [
+        "risk.vol_target_annual",
+        "float"
+      ],
+      [
+        "risk.stop_atr_mult",
+        "float"
+      ],
+      [
+        "risk.atr_weeks",
+        "int"
+      ],
+      [
+        "risk.kill_switch.max_drawdown",
+        "float"
+      ],
+      [
+        "regime.buckets.risk_on_min_score",
+        "int"
+      ],
+      [
+        "regime.buckets.risk_off_max_score",
+        "int"
+      ],
+      [
+        "regime.exposure_cap.neutral",
+        "float"
+      ],
+      [
+        "regime.exposure_cap.risk_off",
+        "float"
+      ]
+    ],
+    "cost_multipliers": [
+      2,
+      3
+    ],
+    "random_timing_runs": 200,
+    "monte_carlo": {
+      "paths": 5000,
+      "block_weeks": 8,
+      "seed": 42
+    },
+    "pass_criteria": {
+      "sharpe_min": 0.6,
+      "maxdd_ratio_to_spy_max": 0.5,
+      "sensitivity_sharpe_floor_ratio": 0.7,
+      "sharpe_at_2x_cost_min": 0.5,
+      "random_timing_percentile_min": 90,
+      "mc_p95_maxdd_floor": -0.25
+    },
+    "random_timing_target": "regime",
+    "_random_note": "regime: circularly shift the regime score (keeps how often/long each regime lasts, destroys timing). signals: shift instrument scores (v1.3.0)"
+  }
+}

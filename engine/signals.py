@@ -8,6 +8,8 @@ Target weights here are BEFORE volatility scaling (layer 3 multiplies them).
                min(1, trend_i + 0.3 * pullback_i)          (blend.mode = additive_capped)
   share_i    = rotation split (70/30 toward the 13-wk leader, 50/50 inside a +-1% band)
   target_i   = exposure_cap * score_i * share_i / sum(share_j for instruments with score_j > 0)
+
+signals.mode = regime_overlay (v1.4.0+): score_i = 1.0, so target_i = exposure_cap * share_i.
 """
 import numpy as np
 import pandas as pd
@@ -50,7 +52,9 @@ def compute_targets(panel: pd.DataFrame, reg: pd.DataFrame, params: dict) -> pd.
         out[f"trend_{sym}"] = trend_score(c, sp["trend"])
         out[f"pullback_{sym}"] = pullback_score(c, h, reg["regime"], sp["pullback"])
         b = sp["blend"]
-        if b.get("mode", "weighted") == "additive_capped":
+        if sp.get("mode") == "regime_overlay":
+            sc = pd.Series(1.0, index=reg.index).where(c.notna())
+        elif b.get("mode", "weighted") == "additive_capped":
             sc = (out[f"trend_{sym}"] + b["additive_bonus"] * out[f"pullback_{sym}"]).clip(upper=1.0)
         else:
             sc = b["trend"] * out[f"trend_{sym}"] + b["pullback"] * out[f"pullback_{sym}"]
