@@ -66,8 +66,8 @@
         }
       },
       "vol_scale": 0.3791,
-      "model_equity": 414851.43,
-      "model_drawdown": -0.0423,
+      "model_equity": 402724.08,
+      "model_drawdown": -0.0426,
       "kill_switch_active": false,
       "review_required": false,
       "cooldown_weeks_left": {
@@ -80,35 +80,35 @@
           "event": "stop",
           "symbol": "QQQ",
           "stop": 583.45,
-          "fill": 583.45
+          "fill": 583.15
         },
         {
           "week": "2026-03-20",
           "event": "stop",
           "symbol": "SPY",
           "stop": 652.28,
-          "fill": 652.28
+          "fill": 651.55
         },
         {
           "week": "2026-03-20",
           "event": "stop",
           "symbol": "QQQ",
           "stop": 579.25,
-          "fill": 579.25
+          "fill": 578.96
         },
         {
           "week": "2026-07-31",
           "event": "stop",
           "symbol": "QQQ",
           "stop": 666.53,
-          "fill": 666.53
+          "fill": 666.2
         },
         {
           "week": "2026-10-30",
           "event": "stop",
           "symbol": "QQQ",
           "stop": 687.1,
-          "fill": 687.1
+          "fill": 686.75
         }
       ]
     },
@@ -141,8 +141,8 @@
         }
       },
       "vol_scale": 0.3791,
-      "model_equity": 462332.78,
-      "model_drawdown": -0.0562,
+      "model_equity": 446783.3,
+      "model_drawdown": -0.0566,
       "kill_switch_active": false,
       "review_required": false,
       "cooldown_weeks_left": {
@@ -155,35 +155,35 @@
           "event": "stop",
           "symbol": "SPY",
           "stop": 654.36,
-          "fill": 654.36
+          "fill": 651.55
         },
         {
           "week": "2026-03-20",
           "event": "stop",
           "symbol": "QQQ",
           "stop": 579.25,
-          "fill": 579.25
+          "fill": 578.96
         },
         {
           "week": "2026-07-31",
           "event": "stop",
           "symbol": "QQQ",
           "stop": 666.53,
-          "fill": 666.53
+          "fill": 666.2
         },
         {
           "week": "2026-10-30",
           "event": "stop",
           "symbol": "QQQ",
           "stop": 687.1,
-          "fill": 687.1
+          "fill": 686.75
         },
         {
           "week": "2026-11-06",
           "event": "stop",
           "symbol": "SPY",
           "stop": 740.19,
-          "fill": 740.19
+          "fill": 739.82
         }
       ]
     }
