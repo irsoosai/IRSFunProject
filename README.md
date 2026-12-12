@@ -24,13 +24,14 @@ Decisions are made on Friday's close and executed at Monday's open.
 Score = sum of votes (-5..+5). Score >= 2 is risk_on (cap 100%), <= -2 is risk_off (cap 20%), otherwise neutral (cap 50%).
 A factor with missing data votes 0.
 
-## Current design (v1.5.0): risk overlay
+## Current design (v1.6.0): risk overlay
 
 Design history: v1.3.0 (signals) and v1.4.0 (regime overlay) both failed the random-timing check; ablations showed the
 vol cap and trailing stops carried the edge. v1.5.0 holds a 100% target, 50/50 SPY/QQQ, and lets the 12% vol cap and the
 trailing ATR stops cut exposure. The regime score is still computed and shown, but does not change exposure.
 Kill switch: -20% catastrophe backstop, resumes after >= 4 weeks once SPY closes above its 40-week average.
-Redesign rounds used: 2 of 3.
+v1.6.0 (final round 3 of 3): stops checked on daily bars with gap fills and 5 bps slippage; vol target 10%.
+No further changes on the development data. Next step: one holdout run from a separate params version.
 
 ## Signals (v1.1.0 - v1.3.0)
 
@@ -54,8 +55,8 @@ Weights are before volatility scaling (layer 3).
 | Item | Rule |
 |---|---|
 | timing | decide Friday close; trade Monday open; hold open to next open |
-| vol cap | scale = min(1, 12% / portfolio vol from 63-day covariance); only ever cuts |
-| stop | trailing: entry open - 2.5 x 14-wk ATR, raised weekly to highest close since entry - 2.5 x ATR, never lowered; checked on weekly low; fill at min(open, stop); 2-wk cooldown |
+| vol cap | scale = min(1, target / portfolio vol from 63-day covariance); target 12% (v1.2-1.5), 10% (v1.6); only ever cuts |
+| stop | trailing: entry open - 2.5 x 14-wk ATR, raised weekly to highest close since entry - 2.5 x ATR, never lowered; checked on daily bars (v1.6: gap fills at day open, else stop, minus 5 bps; earlier: weekly low, fill at min(open, stop)); 2-wk cooldown |
 | kill switch | equity -12% from peak: go flat; resume after >= 4 wks when regime is risk_on (live: REVIEW REQUIRED flag) |
 | costs | 5 bps per side ETF, 2 bps MES |
 | cash | uninvested cash earns the 3-month T-bill rate (FRED DTB3) |

@@ -5,8 +5,11 @@ Timing (decision week t, execution bar t+1):
   * Trade at the Monday open of week t+1; hold open(t+1) -> open(t+2).
   * Stop (trailing): set at entry open - k*ATR, then each week raised to
     max(stop, highest close since entry - k*ATR); never lowered.
-  * Stop check during bar t+1: if its low <= stop, exit at min(open, stop),
-    the rest of the period is cash, and the instrument sits out stop_cooldown_weeks.
+  * Stop check during bar t+1 (stop_check = daily, v1.6.0+): walk the week's daily
+    bars; first day opening at/below the stop fills at that open, otherwise first day
+    trading through it fills at the stop; fill reduced by stop_slippage_bps.
+    (stop_check = weekly: if the weekly low <= stop, exit at min(open, stop).)
+  * After a stop the rest of the period is cash, and the instrument sits out stop_cooldown_weeks.
   * Equity after the period feeds the kill switch, which acts at the next decision.
     Resume: after min_weeks_off when regime is risk_on (resume_rule regime_risk_on)
     or when SPY closes above its ma_weeks average (resume_rule spy_above_ma, v1.5.0+).
@@ -29,7 +32,7 @@ import pandas as pd
 from .risk import vol_scale
 
 
-def simulate(panel, reg, tg, cov, atr, cash_rate, params, variant="etf"):
+def simulate(panel, reg, tg, cov, atr, cash_rate, params, variant="etf", daily=None):
     syms = params["signals"]["instruments"]
     rk, band = params["risk"], params["rebalance"]["band"]
     ks = rk["kill_switch"]
@@ -50,6 +53,15 @@ def simulate(panel, reg, tg, cov, atr, cash_rate, params, variant="etf"):
     prev_contracts = 0
     idx = tg.index
     rows, events = [], []
+    daily_mode = rk.get("stop_check", "weekly") == "daily" and daily is not None
+    slip = rk.get("stop_slippage_bps", 0) / 1e4
+    days_by_week = {}
+    if daily_mode:
+        rule = params["data"]["week_ends_on"]
+        for s_ in syms:
+            d = daily[s_][["open", "low"]].dropna()
+            wk = d.index.to_period(rule).end_time.normalize()
+            days_by_week[s_] = {k: g.to_numpy() for k, g in d.groupby(wk)}
     if ks.get("resume_rule") == "spy_above_ma":
         _c = panel["SPY_close"].reindex(idx)
         spy_ok = (_c > _c.rolling(ks["ma_weeks"], min_periods=ks["ma_weeks"]).mean())
@@ -118,12 +130,24 @@ def simulate(panel, reg, tg, cov, atr, cash_rate, params, variant="etf"):
             lo = float(panel[f"{s}_low"].loc[b])
             nxt = (float(panel[f"{s}_open"].iloc[t + 2]) if t + 2 < len(idx)
                    else float(panel[f"{s}_close"].loc[b]))
-            if not np.isnan(stop[s]) and lo <= stop[s]:
-                px = min(o1, stop[s])
+            hit, px = False, None
+            if not np.isnan(stop[s]):
+                if daily_mode and b in days_by_week[s]:
+                    for d_open, d_low in days_by_week[s][b]:
+                        if d_open <= stop[s]:
+                            hit, px = True, d_open
+                            break
+                        if d_low <= stop[s]:
+                            hit, px = True, stop[s]
+                            break
+                elif lo <= stop[s]:
+                    hit, px = True, min(o1, stop[s])
+            if hit:
+                px = px * (1 - slip)
                 port_r += new[s] * (px / o1 - 1)
                 stopped.append(s)
                 events.append({"week": str(b.date()), "event": "stop", "symbol": s,
-                               "stop": round(stop[s], 2), "fill": round(px, 2)})
+                               "stop": round(float(stop[s]), 2), "fill": round(float(px), 2)})
             else:
                 port_r += new[s] * (nxt / o1 - 1)
                 hc[s] = max(hc[s], float(panel[f"{s}_close"].loc[b]))

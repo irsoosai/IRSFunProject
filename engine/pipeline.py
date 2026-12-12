@@ -28,9 +28,11 @@ def build(raw, params, asof):
     cash = params.get("cash", {})
     out["cash"] = (weekly_cash_rate(asof_raw, cash["series"], rule)
                    if cash.get("enabled") else weekly_cash_rate({}, "", rule))
+    out["daily"] = {s: asof_raw[s] for s in syms}
     out["sims"] = {}
     for v in params["vehicles"]["variants"]:
         out["sims"][v] = simulate(panel, reg, out["tg"], out["cov"], out["atr"],
-                                  out["cash"], params, v)
+                                  out["cash"], params, v,
+                                  daily=out["daily"])
     return out
 
