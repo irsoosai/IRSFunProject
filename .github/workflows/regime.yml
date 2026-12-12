@@ -1,6 +1,8 @@
 name: regime
 
 on:
+  schedule:
+    - cron: "30 23 * * 5"
   workflow_dispatch:
     inputs:
       params:
