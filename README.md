@@ -9,7 +9,7 @@ Decisions are made on Friday's close and executed at Monday's open.
 2. Signals (built): trend, pullback entry, QQQ/SPY rotation, rebalance band, MES vs ETF variants
 3. Portfolio + risk (built): vol cap, ATR stop + cooldown, -12% kill switch, costs, cash yield, MES margin
 4. Backtest (built): headline vs SPY, per-year, crisis windows, ablations, +-20% sensitivity, cost stress, random-timing, Monte Carlo, pass/fail
-5. Dashboard: index.html (GitHub Pages)
+5. Dashboard (built): index.html on GitHub Pages; weekly run scheduled Fridays 23:30 UTC (5:30 pm CST)
 
 ## Regime factors (v1.0.0)
 
@@ -92,6 +92,8 @@ python -m engine.run --no-fetch --params <ver> --asof <asof>
 ```
 
 ## Setup
+
+- GitHub Pages: Settings -> Pages -> Deploy from a branch -> main, / (root). Dashboard: https://irsoosai.github.io/WeeklyTradingBot/
 
 - Repo secret `FRED_API_KEY` (Settings -> Secrets and variables -> Actions).
 - Run manually: Actions -> regime -> Run workflow.

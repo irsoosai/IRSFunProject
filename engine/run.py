@@ -59,6 +59,25 @@ def _orders(pending, prices, params, variant):
     return sized
 
 
+def _append_history(latest, keep=104):
+    """One row per decision week (re-runs of the same week replace it)."""
+    path = OUT / "signal_history.json"
+    try:
+        rows = json.loads(path.read_text())
+    except Exception:  # noqa: BLE001
+        rows = []
+    row = {"week": latest["week"], "params_version": latest["params_version"],
+           "regime": latest["regime"], "score": latest["score"], "spy_close": latest["inputs"].get("spy")}
+    for v, nw in latest.get("next_week", {}).items():
+        o = nw["orders"]
+        row[v] = {"weights": {k: round(x, 4) for k, x in o["effective_weight"].items()},
+                  "positions": o["positions"], "vol_scale": nw["vol_scale"],
+                  "kill_switch_active": nw["kill_switch_active"]}
+    rows = [x for x in rows if x.get("week") != row["week"]] + [row]
+    rows.sort(key=lambda x: x["week"])
+    path.write_text(json.dumps(rows[-keep:], indent=1, default=str))
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--params", default=None, help="params version, e.g. 1.2.0 (default latest)")
@@ -101,6 +120,7 @@ def main(argv=None):
                     "review_required": pend["killed"],
                     "cooldown_weeks_left": pend["cooldown_weeks_left"],
                     "recent_events": ev[-5:],
+                    "held_now": {k: _r(x) for k, x in pend["held_now"].items()},
                 }
         else:
             held = apply_band(tg, syms, params["rebalance"]["band"],
@@ -113,6 +133,7 @@ def main(argv=None):
 
     hist.to_csv(OUT / "regime_history.csv", float_format="%.6f")
     (OUT / "latest.json").write_text(json.dumps(latest, indent=2, default=str))
+    _append_history(latest)
     path = write_run("weekly", str(asof.date()), params, store_fingerprint(STORE),
                      {"latest": latest, "fetch_manifest": manifest})
     print(json.dumps(latest, indent=2, default=str))

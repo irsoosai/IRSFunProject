@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Trading Bot</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f4f4f2;
+  --surface-1: #ffffff;
+  --border: #e2e2de;
+  --grid: #ececea;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --series-etf: #257de0;
+  --series-mes: #f47230;
+  --series-spy: #9a9a9a;
+  --good: #1a7f37;
+  --good-bg: #e8f5ec;
+  --bad: #c62828;
+  --bad-bg: #fdecec;
+  --warn: #8a5a00;
+  --warn-bg: #fff4dc;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0; }
+h2 { font-size: 16px; font-weight: 600; margin: 0 0 12px; }
+.sub { color: var(--text-secondary); font-size: 13px; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.banner { border-radius: var(--radius); padding: 10px 14px; margin-bottom: 16px; font-weight: 600; }
+.banner.ok { background: var(--good-bg); color: var(--good); }
+.banner.bad { background: var(--bad-bg); color: var(--bad); }
+.banner.warn { background: var(--warn-bg); color: var(--warn); }
+.grid { display: grid; gap: 16px; }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 820px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g2 { grid-template-columns: 1fr; } }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.kpi .label { color: var(--text-secondary); font-size: 13px; }
+.kpi .value { font-size: 26px; font-weight: 600; margin-top: 2px; }
+.kpi .note { color: var(--text-secondary); font-size: 12px; }
+section { margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-secondary); font-weight: 500; }
+.tag { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.tag.on { background: var(--good-bg); color: var(--good); }
+.tag.off { background: var(--bad-bg); color: var(--bad); }
+.tag.mid { background: var(--warn-bg); color: var(--warn); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; flex-wrap: wrap; }
+.chartbox { position: relative; }
+canvas { display: block; width: 100%; height: 300px; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.08); display: none; white-space: nowrap; }
+.muted { color: var(--text-secondary); }
+.pass { color: var(--good); font-weight: 600; }
+.fail { color: var(--bad); font-weight: 600; }
+details summary { cursor: pointer; color: var(--text-secondary); font-size: 13px; margin-top: 8px; }
+footer { margin-top: 28px; color: var(--text-secondary); font-size: 12px; }
+a { color: var(--series-etf); }
+.err { color: var(--bad); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Weekly Trading Bot</h1>
+      <div class="sub" id="subtitle">Loading...</div>
+    </div>
+    <div class="sub" id="fresh"></div>
+  </header>
+
+  <div id="banner"></div>
+
+  <div class="grid g4">
+    <div class="card kpi"><div class="label">Next-week exposure (ETF)</div><div class="value" id="k-exp">-</div><div class="note" id="k-exp-n"></div></div>
+    <div class="card kpi"><div class="label">Vol scale</div><div class="value" id="k-vol">-</div><div class="note">1.00 = no cut; vol target caps risk</div></div>
+    <div class="card kpi"><div class="label">Model drawdown</div><div class="value" id="k-dd">-</div><div class="note" id="k-dd-n"></div></div>
+    <div class="card kpi"><div class="label">Regime (display only)</div><div class="value" id="k-reg">-</div><div class="note" id="k-reg-n"></div></div>
+  </div>
+
+  <section class="grid g2">
+    <div class="card"><h2><span class="swatch" style="background:var(--series-etf)"></span>Monday orders - ETF variant</h2><div id="orders-etf"></div></div>
+    <div class="card"><h2><span class="swatch" style="background:var(--series-mes)"></span>Monday orders - MES variant</h2><div id="orders-mes"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Backtest equity ($100k start, log scale)</h2>
+    <div class="legend" id="legend-eq"></div>
+    <div class="chartbox"><canvas id="c-eq" aria-label="Equity curves"></canvas><div class="tip" id="t-eq"></div></div>
+    <details><summary>Show as table (yearly)</summary><div id="eq-table"></div></details>
+  </section>
+
+  <section class="card">
+    <h2>Drawdown from peak</h2>
+    <div class="legend" id="legend-dd"></div>
+    <div class="chartbox"><canvas id="c-dd" aria-label="Drawdowns"></canvas><div class="tip" id="t-dd"></div></div>
+  </section>
+
+  <section class="grid g2">
+    <div class="card"><h2>Validation</h2><div id="validation"></div></div>
+    <div class="card"><h2>Regime factors</h2><div id="regime"></div>
+      <p class="sub">Since v1.5.0 the regime is shown for context only. Exposure is set by the 10% volatility cap and trailing ATR stops.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Signal history</h2>
+    <div id="history"></div>
+  </section>
+
+  <footer>
+    Generated by the weekly engine (GitHub Actions, Fridays after the close). Decisions use Friday's close; orders are for Monday's open.
+    Model output, not financial advice. <span id="links"></span>
+  </footer>
+</main>
+
+<script>
+"use strict";
+var C = { etf: "#257de0", mes: "#f47230", spy: "#9a9a9a", grid: "#ececea", text: "#666666", ink: "#191919" };
+var NAMES = { etf: "Strategy (ETF)", mes: "Strategy (MES)", spy: "SPY buy-and-hold" };
+
+function bust(u) { return u + (u.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(); }
+function getJSON(u) { return fetch(bust(u)).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
+function getText(u) { return fetch(bust(u)).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.text(); }); }
+function pct(x, d) { if (x === null || x === undefined || isNaN(x)) return "-"; return (x * 100).toFixed(d === undefined ? 1 : d) + "%"; }
+function usd(x) { if (x === null || x === undefined || isNaN(x)) return "-"; return "$" + Math.round(x).toLocaleString("en-US"); }
+function num(x, d) { if (x === null || x === undefined || isNaN(x)) return "-"; return Number(x).toFixed(d === undefined ? 2 : d); }
+function el(id) { return document.getElementById(id); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+function regimeTag(r) { var cls = r === "risk_on" ? "on" : r === "risk_off" ? "off" : "mid"; return '<span class="tag ' + cls + '">' + esc(String(r).replace("_", " ")) + "</span>"; }
+
+/* ---------------- latest.json ---------------- */
+function renderLatest(L) {
+  el("subtitle").textContent = "Decision week ending " + L.week + "  |  params v" + L.params_version;
+  var nw = L.next_week || {};
+  var etf = nw.etf || {}, mes = nw.mes || {};
+  var b = el("banner");
+  if (etf.review_required || mes.review_required) {
+    b.innerHTML = '<div class="banner bad">KILL SWITCH ACTIVE - model is flat. Review required before trading.</div>';
+  } else {
+    b.innerHTML = '<div class="banner ok">Normal operation. No kill-switch event.</div>';
+  }
+  var ew = (etf.orders || {}).effective_weight || {};
+  var tot = 0; for (var k in ew) tot += ew[k];
+  el("k-exp").textContent = pct(tot, 0);
+  var held = etf.held_now || {}, ht = 0; for (var h in held) ht += held[h] || 0;
+  el("k-exp-n").textContent = "model held " + pct(ht, 0) + " this week";
+  el("k-vol").textContent = num(etf.vol_scale);
+  el("k-dd").textContent = pct(etf.model_drawdown);
+  el("k-dd-n").textContent = "kill switch at -20%";
+  el("k-reg").innerHTML = regimeTag(L.regime);
+  el("k-reg-n").textContent = "score " + L.score + " of +/-5";
+  renderOrders("orders-etf", etf, "etf");
+  renderOrders("orders-mes", mes, "mes");
+  renderRegime(L);
+}
+
+function renderOrders(id, v, kind) {
+  var o = v.orders;
+  if (!o) { el(id).innerHTML = '<p class="muted">No orders in latest.json.</p>'; return; }
+  var rows = "";
+  var pos = o.positions || {}, ew = o.effective_weight || {}, stops = o.stops_for_held || {}, dist = o.stop_distance_for_new_entries || {};
+  Object.keys(pos).forEach(function (k) {
+    var p = pos[k], sym = k === "MES" ? "SPY" : k;
+    var units = p.contracts !== undefined ? p.contracts + " contracts" : p.shares + " sh";
+    var ref = p.contracts !== undefined ? usd(p.contract_notional) + " / ct" : "$" + num(p.price);
+    var st = stops[sym] !== undefined ? "$" + num(stops[sym]) + " (held)" : (dist[sym] !== undefined ? "entry - $" + num(dist[sym]) : "-");
+    rows += "<tr><td>" + esc(k) + "</td><td>" + units + "</td><td>" + ref + "</td><td>" + pct(ew[sym]) + "</td><td>" + st + "</td></tr>";
+  });
+  var html = "<table><thead><tr><th>Instrument</th><th>Target</th><th>Price</th><th>Weight</th><th>Stop</th></tr></thead><tbody>" + rows +
+    '<tr><td>Cash / T-bills</td><td></td><td></td><td>' + pct(o.cash_weight) + "</td><td></td></tr></tbody></table>";
+  if (kind === "mes") {
+    html += '<p class="sub">Margin used ' + usd(o.mes_margin_usd) + "  |  free cash " + usd(o.free_cash_usd) +
+      "  |  1 MES = SPX x $5, sized on account capital, rounded down.</p>";
+  } else if (o.mes_equivalent_contracts !== undefined) {
+    html += '<p class="sub">S&amp;P sleeve = ' + num(o.mes_equivalent_contracts) + " MES contracts equivalent.</p>";
+  }
+  if (v.recent_events && v.recent_events.length) {
+    var e = v.recent_events[v.recent_events.length - 1];
+    html += '<p class="sub">Last event: ' + esc(e.event) + " " + esc(e.symbol || "") + " week " + esc(e.week) +
+      (e.fill !== undefined ? " (stop $" + num(e.stop) + ", fill $" + num(e.fill) + ")" : "") + "</p>";
+  }
+  el(id).innerHTML = html;
+}
+
+function renderRegime(L) {
+  var v = L.votes || {}, inp = L.inputs || {};
+  var desc = { trend: "SPY vs 40-wk MA", vol_structure: "VIX / VIX3M", credit: "HYG / IEF 13-wk", fin_conditions: "Chicago Fed NFCI", breadth: "RSP / SPY vs 26-wk MA" };
+  var key = { trend: "spy", vol_structure: "vix_term", credit: "credit", fin_conditions: "nfci", breadth: "breadth" };
+  var rows = "";
+  Object.keys(v).forEach(function (k) {
+    var s = v[k] > 0 ? '<span class="tag on">+1</span>' : v[k] < 0 ? '<span class="tag off">-1</span>' : '<span class="tag mid">0</span>';
+    rows += "<tr><td>" + esc(k.replace("_", " ")) + '<div class="sub">' + esc(desc[k] || "") + "</div></td><td>" + num(inp[key[k]], 3) + "</td><td>" + s + "</td></tr>";
+  });
+  el("regime").innerHTML = "<table><thead><tr><th>Factor</th><th>Input</th><th>Vote</th></tr></thead><tbody>" + rows +
+    "<tr><td><b>Score</b></td><td></td><td><b>" + L.score + "</b> " + regimeTag(L.regime) + "</td></tr></tbody></table>";
+}
+
+/* ---------------- charts ---------------- */
+function parseCSV(t) {
+  var lines = t.trim().split(/\r?\n/), head = lines[0].split(",");
+  return lines.slice(1).map(function (ln) {
+    var c = ln.split(","), o = { date: c[0] };
+    for (var i = 1; i < head.length; i++) o[head[i]] = c[i] === "" ? NaN : parseFloat(c[i]);
+    return o;
+  });
+}
+
+function lineChart(cfg) {
+  var cv = el(cfg.canvas), tip = el(cfg.tip), ctx = cv.getContext("2d");
+  var data = cfg.data, series = cfg.series, n = data.length;
+  var pad = { l: 64, r: 110, t: 10, b: 28 };
+  function ys(v) { return cfg.log ? Math.log(v) : v; }
+  var lo = Infinity, hi = -Infinity;
+  data.forEach(function (d) { series.forEach(function (s) { var v = d[s.key]; if (!isNaN(v)) { lo = Math.min(lo, ys(v)); hi = Math.max(hi, ys(v)); } }); });
+  if (cfg.zeroTop) hi = 0;
+  var span = hi - lo || 1; lo -= span * 0.04; if (!cfg.zeroTop) hi += span * 0.04;
+  var hover = -1;
+
+  function draw() {
+    var dpr = window.devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+    function X(i) { return pad.l + (n <= 1 ? 0 : i / (n - 1) * pw); }
+    function Y(v) { return pad.t + (1 - (ys(v) - lo) / (hi - lo)) * ph; }
+    ctx.font = "12px -apple-system, Segoe UI, Arial, sans-serif"; ctx.textBaseline = "middle";
+    cfg.ticks(lo, hi).forEach(function (tv) {
+      var y = Y(tv); if (y < pad.t - 1 || y > pad.t + ph + 1) return;
+      ctx.strokeStyle = C.grid; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l + pw, y); ctx.stroke();
+      ctx.fillStyle = C.text; ctx.textAlign = "right"; ctx.fillText(cfg.fmt(tv), pad.l - 8, y);
+    });
+    ctx.textAlign = "center"; ctx.textBaseline = "top"; var lastYear = "";
+    data.forEach(function (d, i) {
+      var yr = d.date.slice(0, 4);
+      if (yr !== lastYear && +yr % 2 === 0) { ctx.fillStyle = C.text; ctx.fillText(yr, X(i), pad.t + ph + 8); }
+      lastYear = yr;
+    });
+    if (cfg.marker) {
+      var mi = data.findIndex(function (d) { return d.date >= cfg.marker.date; });
+      if (mi > 0) {
+        var mx = X(mi); ctx.setLineDash([4, 4]); ctx.strokeStyle = "#b5b5b0"; ctx.beginPath(); ctx.moveTo(mx, pad.t); ctx.lineTo(mx, pad.t + ph); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = C.text; ctx.textAlign = "left"; ctx.textBaseline = "bottom"; ctx.fillText(cfg.marker.label + " ->", mx + 6, pad.t + ph - 4);
+      }
+    }
+    series.forEach(function (s) {
+      ctx.strokeStyle = s.color; ctx.lineWidth = 2; ctx.lineJoin = "round"; ctx.beginPath(); var started = false;
+      data.forEach(function (d, i) { var v = d[s.key]; if (isNaN(v)) return; if (!started) { ctx.moveTo(X(i), Y(v)); started = true; } else ctx.lineTo(X(i), Y(v)); });
+      ctx.stroke();
+    });
+    var ends = series.map(function (s) { var v = data[n - 1][s.key]; return { s: s, y: Y(v) }; }).sort(function (a, b) { return a.y - b.y; });
+    for (var k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 15) ends[k].y = ends[k - 1].y + 15;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    ends.forEach(function (e) { ctx.fillStyle = C.ink; ctx.fillText(e.s.short, pad.l + pw + 8, e.y); });
+    if (hover >= 0) {
+      var hx = X(hover); ctx.strokeStyle = "#8a8a85"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(hx, pad.t); ctx.lineTo(hx, pad.t + ph); ctx.stroke();
+      series.forEach(function (s) {
+        var v = data[hover][s.key]; if (isNaN(v)) return;
+        ctx.beginPath(); ctx.arc(hx, Y(v), 4.5, 0, 6.2832); ctx.fillStyle = "#ffffff"; ctx.fill();
+        ctx.beginPath(); ctx.arc(hx, Y(v), 3.5, 0, 6.2832); ctx.fillStyle = s.color; ctx.fill();
+      });
+    }
+    return { X: X, pw: pw };
+  }
+  var geom = draw();
+  window.addEventListener("resize", function () { geom = draw(); });
+  cv.addEventListener("mousemove", function (ev) {
+    var r = cv.getBoundingClientRect(), x = ev.clientX - r.left;
+    var i = Math.round((x - pad.l) / geom.pw * (n - 1)); i = Math.max(0, Math.min(n - 1, i));
+    hover = i; geom = draw();
+    var d = data[i], html = "<b>" + esc(d.date) + "</b>";
+    series.forEach(function (s) { html += '<div><span class="swatch" style="background:' + s.color + '"></span>' + esc(s.name) + ": " + cfg.fmt(d[s.key], true) + "</div>"; });
+    tip.innerHTML = html; tip.style.display = "block";
+    var tx = geom.X(i) + 14; if (tx + tip.offsetWidth > cv.clientWidth) tx = geom.X(i) - tip.offsetWidth - 14;
+    tip.style.left = tx + "px"; tip.style.top = "12px";
+  });
+  cv.addEventListener("mouseleave", function () { hover = -1; tip.style.display = "none"; geom = draw(); });
+}
+
+function legend(id, series) {
+  el(id).innerHTML = series.map(function (s) { return '<span><span class="swatch" style="background:' + s.color + '"></span>' + esc(s.name) + "</span>"; }).join("");
+}
+
+function renderCharts(rows, ptr) {
+  var keys = { etf: "equity_etf", mes: "equity_mes", spy: "equity_spy_buy_hold" };
+  var series = ["etf", "mes", "spy"].filter(function (k) { return rows.length && keys[k] in rows[0]; })
+    .map(function (k) { return { key: keys[k], color: C[k], name: NAMES[k], short: k === "spy" ? "SPY" : k.toUpperCase() }; });
+  legend("legend-eq", series);
+  var marker = ptr && ptr.holdout ? { date: ptr.holdout_start, label: "holdout" } : null;
+  lineChart({ canvas: "c-eq", tip: "t-eq", data: rows, series: series, log: true, marker: marker,
+    ticks: function (lo, hi) { var t = [], a = Math.exp(lo), b = Math.exp(hi), s = [50000, 75000, 100000, 150000, 200000, 300000, 400000, 600000, 800000, 1000000];
+      s.forEach(function (v) { if (v >= a && v <= b) t.push(v); }); return t; },
+    fmt: function (v, raw) { return raw ? usd(v) : "$" + Math.round(v / 1000) + "k"; } });
+
+  var dd = rows.map(function (r) { return { date: r.date }; });
+  series.forEach(function (s) { var peak = -Infinity; rows.forEach(function (r, i) { var v = r[s.key]; peak = Math.max(peak, v); dd[i][s.key] = v / peak - 1; }); });
+  var ddSeries = series.map(function (s) { return { key: s.key, color: s.color, name: s.name, short: s.short }; });
+  legend("legend-dd", ddSeries);
+  lineChart({ canvas: "c-dd", tip: "t-dd", data: dd, series: ddSeries, zeroTop: true, marker: marker,
+    ticks: function (lo) { var t = []; for (var v = 0; v >= lo; v -= 0.1) t.push(v); return t; },
+    fmt: function (v) { return pct(v, 0); } });
+
+  var byYear = {};
+  rows.forEach(function (r) { byYear[r.date.slice(0, 4)] = r; });
+  var yrs = Object.keys(byYear).sort(), th = "<tr><th>Year end</th>" + series.map(function (s) { return "<th>" + esc(s.name) + "</th>"; }).join("") + "</tr>";
+  el("eq-table").innerHTML = "<table><thead>" + th + "</thead><tbody>" + yrs.map(function (y) {
+    return "<tr><td>" + esc(byYear[y].date) + "</td>" + series.map(function (s) { return "<td>" + usd(byYear[y][s.key]) + "</td>"; }).join("") + "</tr>";
+  }).join("") + "</tbody></table>";
+}
+
+/* ---------------- validation ---------------- */
+function renderValidation(rep, ptr) {
+  var h = rep.headline || {}, html = "";
+  if (rep.holdout) {
+    var ho = rep.holdout;
+    html += '<p><b>Holdout ' + esc(ho.start) + " to " + esc(ho.end) + ': <span class="' + (ho.verdict === "PASS" ? "pass" : "fail") + '">' + esc(ho.verdict) + "</span></b></p>";
+    html += "<table><thead><tr><th>Holdout</th><th>CAGR</th><th>Sharpe</th><th>Max DD</th></tr></thead><tbody>";
+    [["strategy", "Strategy (ETF)"], ["spy_buy_hold", "SPY buy-and-hold"], ["spy_matched_exposure", "SPY at same exposure"]].forEach(function (p) {
+      var m = ho[p[0]] || {}; html += "<tr><td>" + p[1] + "</td><td>" + pct(m.cagr) + "</td><td>" + num(m.sharpe) + "</td><td>" + pct(m.max_dd) + "</td></tr>";
+    });
+    html += "</tbody></table>";
+  }
+  html += '<p style="margin-top:14px"><b>Full period ' + esc(rep.period.start) + " to " + esc(rep.period.end) + "</b></p>";
+  html += "<table><thead><tr><th></th><th>CAGR</th><th>Sharpe</th><th>Max DD</th><th>Exposure</th></tr></thead><tbody>";
+  [["etf", "Strategy (ETF)"], ["mes", "Strategy (MES)"], ["spy_buy_hold", "SPY buy-and-hold"], ["spy_matched_exposure", "SPY at same exposure"]].forEach(function (p) {
+    var m = h[p[0]]; if (!m) return;
+    html += "<tr><td>" + p[1] + "</td><td>" + pct(m.cagr) + "</td><td>" + num(m.sharpe) + "</td><td>" + pct(m.max_dd) + "</td><td>" + pct(m.avg_exposure, 0) + "</td></tr>";
+  });
+  html += "</tbody></table>";
+  html += "<details><summary>Full-period checks (" + esc(rep.verdict) + ")</summary><table><tbody>" + (rep.checklist || []).map(function (c) {
+    return "<tr><td>" + esc(c.check) + "</td><td>" + num(c.value, 3) + "</td><td>" + esc(c.rule) + '</td><td class="' + (c.pass ? "pass" : "fail") + '">' + (c.pass ? "pass" : "FAIL") + "</td></tr>";
+  }).join("") + "</tbody></table></details>";
+  html += '<p class="sub">Report: <a href="backtest/' + esc(ptr.report_md) + '">' + esc(ptr.report_md) + "</a></p>";
+  el("validation").innerHTML = html;
+}
+
+/* ---------------- history ---------------- */
+function renderHistory(rows) {
+  if (!rows.length) { el("history").innerHTML = '<p class="muted">No history yet - builds up one row per weekly run.</p>'; return; }
+  var r = rows.slice(-12).reverse();
+  el("history").innerHTML = "<table><thead><tr><th>Week</th><th>SPY</th><th>Regime</th><th>ETF: SPY</th><th>ETF: QQQ</th><th>MES contracts</th><th>Vol scale</th></tr></thead><tbody>" +
+    r.map(function (x) {
+      var e = x.etf || {}, m = x.mes || {}, w = e.weights || {}, mp = (m.positions || {}).MES || {};
+      return "<tr><td>" + esc(x.week) + "</td><td>" + num(x.spy_close) + "</td><td>" + regimeTag(x.regime) + "</td><td>" + pct(w.SPY) + "</td><td>" + pct(w.QQQ) + "</td><td>" +
+        (mp.contracts !== undefined ? mp.contracts : "-") + "</td><td>" + num(e.vol_scale) + "</td></tr>";
+    }).join("") + "</tbody></table>";
+}
+
+/* ---------------- boot ---------------- */
+getJSON("output/latest.json").then(renderLatest).catch(function (e) { el("subtitle").innerHTML = '<span class="err">Could not load output/latest.json (' + esc(e.message) + ")</span>"; });
+getJSON("data/latest/manifest.json").then(function (m) { el("fresh").textContent = "Data fetched " + String(m.fetched_utc).replace("T", " ").slice(0, 16) + " UTC"; }).catch(function () {});
+getJSON("output/signal_history.json").then(renderHistory).catch(function () { renderHistory([]); });
+getJSON("backtest/latest.json").then(function (ptr) {
+  el("links").innerHTML = '<a href="backtest/' + esc(ptr.report_md) + '">Backtest report</a> | <a href="CHANGELOG.md">Change log</a>';
+  getJSON("backtest/" + ptr.report_json).then(function (rep) { renderValidation(rep, ptr); })
+    .catch(function (e) { el("validation").innerHTML = '<p class="err">' + esc(e.message) + "</p>"; });
+  return getText("backtest/" + ptr.equity_csv).then(function (t) { renderCharts(parseCSV(t), ptr); });
+}).catch(function (e) {
+  el("validation").innerHTML = '<p class="muted">No backtest pointer yet. Run the backtest workflow once to populate charts (' + esc(e.message) + ").</p>";
+});
+</script>
+</body>
+</html>

@@ -478,6 +478,11 @@ def main(argv=None):
     (OUT / f"report_{tag}.json").write_text(json.dumps(rep, indent=2, default=str))
     (OUT / f"report_{tag}.md").write_text(to_markdown(rep))
     curves.to_csv(OUT / f"equity_{tag}.csv", float_format="%.2f")
+    (OUT / "latest.json").write_text(json.dumps(
+        {"tag": tag, "params_version": params["version"], "holdout": a.holdout,
+         "report_json": f"report_{tag}.json", "report_md": f"report_{tag}.md",
+         "equity_csv": f"equity_{tag}.csv",
+         "holdout_start": params["validation"]["holdout_start"]}, indent=2))
     summary = {"verdict": rep["verdict"], "headline": rep["headline"], "checklist": rep["checklist"]}
     path = write_run("backtest", str(pd.Timestamp.today().date()), params, store_fingerprint(STORE), summary)
     print(to_markdown(rep))
