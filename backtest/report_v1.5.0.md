@@ -84,7 +84,7 @@ spy_matched_exposure = SPY at the strategy's average exposure, rest in T-bills (
 | risk.atr_weeks | 11 | 0.77 | 1.06 | -20.0% |
 | risk.atr_weeks | 17 | 0.80 | 1.11 | -21.5% |
 | risk.stop_cooldown_weeks | 1 | 0.70 | 0.96 | -22.0% |
-| risk.stop_cooldown_weeks | 3 | 0.63 | 0.87 | -19.4% |
+| risk.stop_cooldown_weeks | 3 | 0.63 | 0.87 | -19.5% |
 | risk.kill_switch.max_drawdown | -0.16 | 0.76 | 1.05 | -17.8% |
 | risk.kill_switch.max_drawdown | -0.24 | 0.76 | 1.05 | -21.0% |
 | risk.kill_switch.ma_weeks | 32 | 0.74 | 1.02 | -21.2% |

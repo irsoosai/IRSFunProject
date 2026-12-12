@@ -66,7 +66,7 @@
         }
       },
       "vol_scale": 0.4549,
-      "model_equity": 498459.41,
+      "model_equity": 498459.22,
       "model_drawdown": -0.0692,
       "kill_switch_active": false,
       "review_required": false,
@@ -141,7 +141,7 @@
         }
       },
       "vol_scale": 0.4549,
-      "model_equity": 540539.48,
+      "model_equity": 540539.44,
       "model_drawdown": -0.0707,
       "kill_switch_active": false,
       "review_required": false,
