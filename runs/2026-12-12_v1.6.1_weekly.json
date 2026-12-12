@@ -1,0 +1,550 @@
+{
+  "kind": "weekly",
+  "asof": "2026-12-12",
+  "written_utc": "2026-12-12T00:56:38+00:00",
+  "code_commit": "de96a474113673d89d347b9476a0a6e48b56341b",
+  "params_version": "1.6.1",
+  "params_sha256": "9f55b0c62301d93e9fd44980a163f18322719ffa4f6d3c0101f038418d4c14d8",
+  "params": {
+    "version": "1.6.1",
+    "created": "2026-12-11",
+    "note": "Holdout run of v1.6.0. Trading rules identical to 1.6.0; only validation.holdout_locked=false and holdout pass criteria added. Criteria fixed before the holdout was run.",
+    "account": {
+      "capital_usd": 100000,
+      "instruments": [
+        "SPY",
+        "QQQ",
+        "MES"
+      ],
+      "mes_proxy": "SPY",
+      "mes_multiplier_usd_per_spx_point": 5,
+      "spy_to_spx_ratio": 10,
+      "direction": "long_flat",
+      "mes_margin_per_contract_usd": 2767
+    },
+    "data": {
+      "start": "2006-01-01",
+      "yahoo_symbols": [
+        "SPY",
+        "QQQ",
+        "HYG",
+        "IEF",
+        "RSP"
+      ],
+      "cboe_symbols": [
+        "VIX",
+        "VIX3M"
+      ],
+      "fred_series": [
+        "NFCI",
+        "DTB3"
+      ],
+      "week_ends_on": "W-FRI",
+      "publication_lag_weeks": {
+        "NFCI": 1,
+        "DTB3": 0
+      },
+      "max_ffill_weeks": 2
+    },
+    "validation": {
+      "backtest_start": "2007-01-01",
+      "holdout_start": "2023-01-01",
+      "holdout_locked": false
+    },
+    "regime": {
+      "factors": {
+        "trend": {
+          "enabled": true,
+          "ma_weeks": 40,
+          "slope_lookback_weeks": 4
+        },
+        "vol_structure": {
+          "enabled": true,
+          "calm_below": 0.9,
+          "stress_above": 1.0
+        },
+        "credit": {
+          "enabled": true,
+          "roc_weeks": 13,
+          "bull_above": 0.0,
+          "bear_below": -0.02
+        },
+        "fin_conditions": {
+          "enabled": true,
+          "chg_weeks": 13,
+          "bear_level_above": 0.0,
+          "bear_chg_above": 0.15
+        },
+        "breadth": {
+          "enabled": true,
+          "ma_weeks": 26,
+          "bear_gap_below": -0.02
+        }
+      },
+      "buckets": {
+        "risk_on_min_score": 2,
+        "risk_off_max_score": -2
+      },
+      "exposure_cap": {
+        "risk_on": 1.0,
+        "neutral": 1.0,
+        "risk_off": 1.0
+      },
+      "_display_only": "caps all 1.0: regime is shown on the dashboard but does not change exposure"
+    },
+    "signals": {
+      "instruments": [
+        "SPY",
+        "QQQ"
+      ],
+      "trend": {
+        "short_weeks": 13,
+        "long_weeks": 40,
+        "both_positive": 1.0,
+        "one_positive": 0.5,
+        "none_positive": 0.0
+      },
+      "pullback": {
+        "only_in_regime": "risk_on",
+        "high_lookback_weeks": 4,
+        "min_drop": 0.03,
+        "max_drop": 0.08,
+        "require_above_ma_weeks": 40
+      },
+      "blend": {
+        "mode": "weighted",
+        "trend": 0.7,
+        "pullback": 0.3,
+        "additive_bonus": 0.3,
+        "_modes": "weighted: 0.7*trend + 0.3*pullback (max 0.7 without a pullback). additive_capped: min(1, trend + bonus*pullback)"
+      },
+      "mode": "regime_overlay",
+      "_mode_note": "regime_overlay: score = 1.0 for every instrument (trend/pullback still computed for display only). signals: v1.3.0 behaviour"
+    },
+    "rotation": {
+      "roc_weeks": 13,
+      "band": 0.01,
+      "leader_share": 0.5,
+      "neutral_share": 0.5,
+      "reallocate_unused_share": true,
+      "_note": "leader_share 0.5 = fixed 50/50 (rotation off)"
+    },
+    "rebalance": {
+      "band": 0.05,
+      "always_honor_exits": true
+    },
+    "vehicles": {
+      "variants": [
+        "mes",
+        "etf"
+      ],
+      "mes_sleeve": "SPY",
+      "mes_point_value_usd": 5,
+      "spx_per_spy": 10,
+      "round": "floor",
+      "mes_round_on": "account_capital",
+      "_mes_round_note": "account_capital: contracts = floor(weight x capital_usd / notional), weight = contracts x notional / capital_usd. model_equity: 1.2.0 behaviour"
+    },
+    "risk": {
+      "vol_target_annual": 0.1,
+      "vol_lookback_days": 63,
+      "max_scale": 1.0,
+      "_vol_note": "scale = min(max_scale, vol_target / est portfolio vol); with max_scale 1.0 this only ever cuts exposure",
+      "atr_weeks": 14,
+      "stop_atr_mult": 2.5,
+      "stop_cooldown_weeks": 2,
+      "kill_switch": {
+        "max_drawdown": -0.2,
+        "resume_rule": "spy_above_ma",
+        "ma_weeks": 40,
+        "min_weeks_off": 4,
+        "_note": "-20%: between worst historical DD (-13%) and MC 95% worst (-25%); catastrophe backstop only"
+      },
+      "stop_type": "trailing",
+      "_stop_note": "trailing: stop = max(previous stop, highest close since entry - mult x ATR); never moves down. fixed: entry - mult x ATR (1.2.0 behaviour)",
+      "stop_check": "daily",
+      "stop_slippage_bps": 5,
+      "_stop_check_note": "daily: walk each day of the holding week; first day with open <= stop fills at open, else first day with low <= stop fills at stop; fill reduced by slippage. weekly: 1.2.0-1.5.0 behaviour"
+    },
+    "costs": {
+      "etf_bps_per_side": 5,
+      "mes_bps_per_side": 2
+    },
+    "cash": {
+      "enabled": true,
+      "series": "DTB3"
+    },
+    "simulation": {
+      "start": "2007-01-01",
+      "start_equity_usd": 100000,
+      "execution": "next_week_open",
+      "holding": "open_to_open"
+    },
+    "backtest": {
+      "crisis_windows": {
+        "gfc_2008": [
+          "2007-10-05",
+          "2009-03-13"
+        ],
+        "euro_2010": [
+          "2010-04-23",
+          "2010-07-02"
+        ],
+        "us_downgrade_2011": [
+          "2011-07-22",
+          "2011-10-07"
+        ],
+        "china_oil_2015": [
+          "2015-07-17",
+          "2016-02-12"
+        ],
+        "q4_2018": [
+          "2018-09-21",
+          "2018-12-28"
+        ],
+        "covid_2020": [
+          "2020-02-14",
+          "2020-04-03"
+        ],
+        "bear_2022": [
+          "2022-01-07",
+          "2022-10-14"
+        ]
+      },
+      "sensitivity_pct": 0.2,
+      "sensitivity_params": [
+        [
+          "rebalance.band",
+          "float"
+        ],
+        [
+          "risk.vol_target_annual",
+          "float"
+        ],
+        [
+          "risk.vol_lookback_days",
+          "int"
+        ],
+        [
+          "risk.stop_atr_mult",
+          "float"
+        ],
+        [
+          "risk.atr_weeks",
+          "int"
+        ],
+        [
+          "risk.stop_cooldown_weeks",
+          "int"
+        ],
+        [
+          "risk.kill_switch.max_drawdown",
+          "float"
+        ],
+        [
+          "risk.kill_switch.ma_weeks",
+          "int"
+        ]
+      ],
+      "cost_multipliers": [
+        2,
+        3
+      ],
+      "random_timing_runs": 200,
+      "monte_carlo": {
+        "paths": 5000,
+        "block_weeks": 8,
+        "seed": 42
+      },
+      "pass_criteria": {
+        "sharpe_min": 0.6,
+        "maxdd_ratio_to_spy_max": 0.5,
+        "sensitivity_sharpe_floor_ratio": 0.7,
+        "sharpe_at_2x_cost_min": 0.5,
+        "random_timing_percentile_min": 90,
+        "mc_p95_maxdd_floor": -0.25
+      },
+      "random_timing_target": "exposure",
+      "_random_note": "exposure: circularly shift the strategy realized weight series (same offset for all instruments), pay the same costs on the shifted turnover; tests whether the timing of exposure changes beats the same changes at random times",
+      "holdout_criteria": {
+        "max_dd_floor": -0.25,
+        "sharpe_min": 0.36,
+        "cagr_above_cash": true,
+        "_note": "judged on consistency with development results, not on beating SPY; return vs SPY reported for information"
+      }
+    }
+  },
+  "data_sha256": {
+    "DTB3": "5e5a39ef70479a343b8347f71ae8835b53ae2cdfa811c4bab6e06d36b24f72f8",
+    "HYG": "01c147ebe9adcd3eb85147070c1dcd58942febe888a59d61b68ad6b61efc27e9",
+    "IEF": "504323fb6f2ed6c2b7fcb5218d113e53ad2fa792d65720a3f8557df571351864",
+    "NFCI": "892aed8f451646b4892082d5bae95d9d89423103ef5e10f1d35572868c111996",
+    "QQQ": "89f3b9eb735590535bcdbafaee75c5bf924e55337b1412a0a2e8f40be6629112",
+    "RSP": "4eb88a406bb2be129f5b05f01b06e5cd375d9169c3b03ed402759758947752fd",
+    "SPY": "6bcb3a1671c08501961e8d3fe70e75f77c91c7b274a0d624f5565ea4eab9363d",
+    "VIX": "0eae766755cf5f0c6aff7d666e26876547b8c0413e99b1735d3d7ca32669d15a",
+    "VIX3M": "a1eaa2eb9fc6aa82ae453dd9d4c72a6e97ef6e184f33a8ad4a7e2949eda0c278"
+  },
+  "outputs": {
+    "latest": {
+      "params_version": "1.6.1",
+      "week": "2026-12-11",
+      "score": -1,
+      "regime": "neutral",
+      "exposure_cap": 1.0,
+      "votes": {
+        "trend": 0,
+        "vol_structure": -1,
+        "credit": -1,
+        "fin_conditions": 0,
+        "breadth": 1
+      },
+      "factors_missing": 0,
+      "inputs": {
+        "vix_term": 1.082989,
+        "credit": 0.829827,
+        "breadth": 0.300458,
+        "spy": 705.289978,
+        "nfci": -0.422
+      },
+      "signals": {
+        "SPY": {
+          "trend": 0.5,
+          "pullback": 0.0,
+          "score": 1.0,
+          "share": 0.5,
+          "target_pre_vol": 0.5
+        },
+        "QQQ": {
+          "trend": 0.5,
+          "pullback": 0.0,
+          "score": 1.0,
+          "share": 0.5,
+          "target_pre_vol": 0.5
+        }
+      },
+      "qqq_spy_13wk_roc": -0.0304,
+      "next_week": {
+        "mes": {
+          "orders": {
+            "variant": "mes",
+            "positions": {
+              "MES": {
+                "contracts": 0,
+                "contract_notional": 35264.5
+              },
+              "QQQ": {
+                "shares": 30,
+                "price": 640.57
+              }
+            },
+            "effective_weight": {
+              "SPY": 0.0,
+              "QQQ": 0.19217100210000002
+            },
+            "cash_weight": 0.8078289979,
+            "mes_margin_usd": 0,
+            "free_cash_usd": 80782.9,
+            "stops_for_held": {
+              "QQQ": 600.01
+            },
+            "stop_distance_for_new_entries": {
+              "SPY": 61.53,
+              "QQQ": 87.14
+            }
+          },
+          "vol_scale": 0.3791,
+          "model_equity": 402724.5,
+          "model_drawdown": -0.0426,
+          "kill_switch_active": false,
+          "review_required": false,
+          "cooldown_weeks_left": {
+            "SPY": 0,
+            "QQQ": 0
+          },
+          "recent_events": [
+            {
+              "week": "2025-11-21",
+              "event": "stop",
+              "symbol": "QQQ",
+              "stop": 583.45,
+              "fill": 583.15
+            },
+            {
+              "week": "2026-03-20",
+              "event": "stop",
+              "symbol": "SPY",
+              "stop": 652.28,
+              "fill": 651.55
+            },
+            {
+              "week": "2026-03-20",
+              "event": "stop",
+              "symbol": "QQQ",
+              "stop": 579.25,
+              "fill": 578.96
+            },
+            {
+              "week": "2026-07-31",
+              "event": "stop",
+              "symbol": "QQQ",
+              "stop": 666.53,
+              "fill": 666.2
+            },
+            {
+              "week": "2026-10-30",
+              "event": "stop",
+              "symbol": "QQQ",
+              "stop": 687.1,
+              "fill": 686.75
+            }
+          ]
+        },
+        "etf": {
+          "orders": {
+            "variant": "etf",
+            "positions": {
+              "SPY": {
+                "shares": 32,
+                "price": 705.29
+              },
+              "QQQ": {
+                "shares": 30,
+                "price": 640.57
+              }
+            },
+            "effective_weight": {
+              "SPY": 0.22569279296,
+              "QQQ": 0.19217100210000002
+            },
+            "mes_equivalent_contracts": 0.65,
+            "cash_weight": 0.58213620494,
+            "stops_for_held": {
+              "SPY": 669.74,
+              "QQQ": 600.01
+            },
+            "stop_distance_for_new_entries": {
+              "SPY": 61.53,
+              "QQQ": 87.14
+            }
+          },
+          "vol_scale": 0.3791,
+          "model_equity": 446783.76,
+          "model_drawdown": -0.0566,
+          "kill_switch_active": false,
+          "review_required": false,
+          "cooldown_weeks_left": {
+            "SPY": 0,
+            "QQQ": 0
+          },
+          "recent_events": [
+            {
+              "week": "2026-03-20",
+              "event": "stop",
+              "symbol": "SPY",
+              "stop": 654.36,
+              "fill": 651.55
+            },
+            {
+              "week": "2026-03-20",
+              "event": "stop",
+              "symbol": "QQQ",
+              "stop": 579.25,
+              "fill": 578.96
+            },
+            {
+              "week": "2026-07-31",
+              "event": "stop",
+              "symbol": "QQQ",
+              "stop": 666.53,
+              "fill": 666.2
+            },
+            {
+              "week": "2026-10-30",
+              "event": "stop",
+              "symbol": "QQQ",
+              "stop": 687.1,
+              "fill": 686.75
+            },
+            {
+              "week": "2026-11-06",
+              "event": "stop",
+              "symbol": "SPY",
+              "stop": 740.19,
+              "fill": 739.82
+            }
+          ]
+        }
+      }
+    },
+    "fetch_manifest": {
+      "fetched_utc": "2026-12-12T00:56:36+00:00",
+      "files": {
+        "SPY": {
+          "source": "yahoo",
+          "rows": 5269,
+          "first": "2006-01-03",
+          "last": "2026-12-11",
+          "sha256": "6bcb3a1671c08501961e8d3fe70e75f77c91c7b274a0d624f5565ea4eab9363d"
+        },
+        "QQQ": {
+          "source": "yahoo",
+          "rows": 5269,
+          "first": "2006-01-03",
+          "last": "2026-12-11",
+          "sha256": "89f3b9eb735590535bcdbafaee75c5bf924e55337b1412a0a2e8f40be6629112"
+        },
+        "HYG": {
+          "source": "yahoo",
+          "rows": 4951,
+          "first": "2007-04-11",
+          "last": "2026-12-11",
+          "sha256": "01c147ebe9adcd3eb85147070c1dcd58942febe888a59d61b68ad6b61efc27e9"
+        },
+        "IEF": {
+          "source": "yahoo",
+          "rows": 5269,
+          "first": "2006-01-03",
+          "last": "2026-12-11",
+          "sha256": "504323fb6f2ed6c2b7fcb5218d113e53ad2fa792d65720a3f8557df571351864"
+        },
+        "RSP": {
+          "source": "yahoo",
+          "rows": 5269,
+          "first": "2006-01-03",
+          "last": "2026-12-11",
+          "sha256": "4eb88a406bb2be129f5b05f01b06e5cd375d9169c3b03ed402759758947752fd"
+        },
+        "VIX": {
+          "source": "cboe",
+          "rows": 5302,
+          "first": "2006-01-03",
+          "last": "2026-12-10",
+          "sha256": "0eae766755cf5f0c6aff7d666e26876547b8c0413e99b1735d3d7ca32669d15a"
+        },
+        "VIX3M": {
+          "source": "cboe",
+          "rows": 4335,
+          "first": "2009-09-18",
+          "last": "2026-12-11",
+          "sha256": "a1eaa2eb9fc6aa82ae453dd9d4c72a6e97ef6e184f33a8ad4a7e2949eda0c278"
+        },
+        "NFCI": {
+          "source": "fred",
+          "rows": 1092,
+          "first": "2006-01-06",
+          "last": "2026-12-04",
+          "sha256": "892aed8f451646b4892082d5bae95d9d89423103ef5e10f1d35572868c111996"
+        },
+        "DTB3": {
+          "source": "fred",
+          "rows": 5239,
+          "first": "2006-01-03",
+          "last": "2026-12-10",
+          "sha256": "5e5a39ef70479a343b8347f71ae8835b53ae2cdfa811c4bab6e06d36b24f72f8"
+        }
+      },
+      "errors": {}
+    }
+  }
+}

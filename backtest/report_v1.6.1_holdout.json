@@ -1,0 +1,1907 @@
+{
+  "params_version": "1.6.1",
+  "period": {
+    "start": "2007-01-12",
+    "end": "2026-12-11",
+    "holdout_included": true
+  },
+  "headline": {
+    "mes": {
+      "cagr": 0.07213729207925201,
+      "vol": 0.08228255162488325,
+      "sharpe": 0.6999730302067432,
+      "max_dd": -0.1617034649566338,
+      "worst_week": -0.054709519075083035,
+      "best_week": 0.0461889585665618,
+      "years": 20.0,
+      "calmar": 0.44610851164258014,
+      "avg_exposure": 0.5353989148445873,
+      "pct_weeks_invested": 0.9490384615384615,
+      "turnover_per_year": 3.329813519325806
+    },
+    "etf": {
+      "cagr": 0.0777173363470598,
+      "vol": 0.08987325937134696,
+      "sharpe": 0.7060481183562449,
+      "max_dd": -0.17385813968805675,
+      "worst_week": -0.05649511539173202,
+      "best_week": 0.04620590062854135,
+      "years": 20.0,
+      "calmar": 0.4470158054520965,
+      "avg_exposure": 0.5965992351064806,
+      "pct_weeks_invested": 0.9509615384615384,
+      "turnover_per_year": 3.258460104770198
+    },
+    "spy_buy_hold": {
+      "cagr": 0.10357988303175736,
+      "vol": 0.17983759141242187,
+      "sharpe": 0.5529639292920391,
+      "max_dd": -0.5523462542163526,
+      "worst_week": -0.12393778992236859,
+      "best_week": 0.1325975111116542,
+      "years": 20.0,
+      "calmar": 0.18752708512292252,
+      "avg_exposure": 1.0,
+      "pct_weeks_invested": 1.0
+    },
+    "spy_matched_exposure": {
+      "cagr": 0.07142111472295842,
+      "vol": 0.10729548788761756,
+      "sharpe": 0.5529639292920391,
+      "max_dd": -0.36427524668272093,
+      "worst_week": -0.07392259404950918,
+      "best_week": 0.07912229963339333,
+      "years": 20.0,
+      "calmar": 0.19606359579289587,
+      "avg_exposure": 0.5965992351064806,
+      "pct_weeks_invested": 1.0
+    }
+  },
+  "events": {
+    "mes": [
+      {
+        "week": "2007-03-02",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 97.74,
+        "fill": 97.69
+      },
+      {
+        "week": "2007-03-09",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 36.06,
+        "fill": 36.04
+      },
+      {
+        "week": "2007-07-27",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 102.85,
+        "fill": 102.8
+      },
+      {
+        "week": "2007-08-10",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 40.25,
+        "fill": 40.23
+      },
+      {
+        "week": "2007-11-16",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 42.41,
+        "fill": 42.39
+      },
+      {
+        "week": "2007-11-23",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 100.84,
+        "fill": 100.79
+      },
+      {
+        "week": "2008-01-11",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 40.25,
+        "fill": 40.23
+      },
+      {
+        "week": "2008-01-18",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 97.78,
+        "fill": 97.55
+      },
+      {
+        "week": "2008-06-27",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 92.68,
+        "fill": 92.63
+      },
+      {
+        "week": "2008-07-04",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 38.4,
+        "fill": 38.38
+      },
+      {
+        "week": "2008-09-05",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 36.85,
+        "fill": 36.83
+      },
+      {
+        "week": "2008-09-19",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 84.98,
+        "fill": 84.06
+      },
+      {
+        "week": "2008-10-03",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 31.52,
+        "fill": 31.51
+      },
+      {
+        "week": "2008-10-10",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 65.71,
+        "fill": 65.68
+      },
+      {
+        "week": "2009-02-27",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 55.89,
+        "fill": 55.86
+      },
+      {
+        "week": "2009-03-06",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 23.85,
+        "fill": 23.35
+      },
+      {
+        "week": "2010-01-29",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 37.34,
+        "fill": 37.33
+      },
+      {
+        "week": "2010-02-05",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 79.47,
+        "fill": 79.43
+      },
+      {
+        "week": "2010-05-07",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 85.24,
+        "fill": 85.2
+      },
+      {
+        "week": "2010-05-07",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 40.76,
+        "fill": 40.74
+      },
+      {
+        "week": "2011-03-18",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 97.21,
+        "fill": 96.04
+      },
+      {
+        "week": "2011-03-18",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 48.35,
+        "fill": 47.74
+      },
+      {
+        "week": "2011-06-10",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 97.46,
+        "fill": 97.41
+      },
+      {
+        "week": "2011-06-10",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 47.88,
+        "fill": 47.85
+      },
+      {
+        "week": "2011-08-05",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 96.16,
+        "fill": 96.11
+      },
+      {
+        "week": "2011-08-05",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 48.2,
+        "fill": 48.17
+      },
+      {
+        "week": "2012-05-11",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 56.36,
+        "fill": 56.33
+      },
+      {
+        "week": "2012-05-18",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 104.18,
+        "fill": 104.13
+      },
+      {
+        "week": "2012-10-26",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 58.12,
+        "fill": 58.09
+      },
+      {
+        "week": "2012-11-09",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 109.09,
+        "fill": 109.04
+      },
+      {
+        "week": "2013-06-21",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 126.04,
+        "fill": 125.98
+      },
+      {
+        "week": "2013-06-28",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 62.65,
+        "fill": 62.62
+      },
+      {
+        "week": "2014-02-07",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 142.48,
+        "fill": 142.41
+      },
+      {
+        "week": "2014-04-11",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 77.43,
+        "fill": 77.39
+      },
+      {
+        "week": "2014-10-03",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 157.7,
+        "fill": 157.62
+      },
+      {
+        "week": "2014-10-10",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 87.08,
+        "fill": 87.03
+      },
+      {
+        "week": "2015-08-21",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 168.23,
+        "fill": 167.69
+      },
+      {
+        "week": "2015-08-21",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 97.73,
+        "fill": 97.27
+      },
+      {
+        "week": "2016-01-08",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 162.99,
+        "fill": 162.91
+      },
+      {
+        "week": "2016-01-08",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 97.77,
+        "fill": 97.73
+      },
+      {
+        "week": "2016-07-01",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 168.88,
+        "fill": 168.79
+      },
+      {
+        "week": "2016-07-01",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 96.55,
+        "fill": 96.5
+      },
+      {
+        "week": "2016-11-04",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 178.59,
+        "fill": 178.5
+      },
+      {
+        "week": "2017-06-30",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 128.92,
+        "fill": 128.86
+      },
+      {
+        "week": "2018-02-02",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 242.4,
+        "fill": 242.28
+      },
+      {
+        "week": "2018-02-09",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 153.51,
+        "fill": 153.43
+      },
+      {
+        "week": "2018-03-23",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 226.7,
+        "fill": 226.59
+      },
+      {
+        "week": "2018-03-30",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 149.94,
+        "fill": 149.87
+      },
+      {
+        "week": "2018-10-12",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 249.26,
+        "fill": 249.13
+      },
+      {
+        "week": "2018-10-12",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 166.45,
+        "fill": 166.37
+      },
+      {
+        "week": "2018-12-14",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 229.84,
+        "fill": 229.73
+      },
+      {
+        "week": "2018-12-21",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 146.74,
+        "fill": 146.66
+      },
+      {
+        "week": "2019-05-17",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 171.32,
+        "fill": 171.23
+      },
+      {
+        "week": "2019-05-31",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 250.54,
+        "fill": 249.86
+      },
+      {
+        "week": "2019-08-09",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 256.25,
+        "fill": 256.12
+      },
+      {
+        "week": "2019-08-09",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 172.56,
+        "fill": 172.47
+      },
+      {
+        "week": "2020-02-28",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 292.79,
+        "fill": 292.65
+      },
+      {
+        "week": "2020-02-28",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 212.65,
+        "fill": 212.54
+      },
+      {
+        "week": "2020-09-25",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 295.2,
+        "fill": 295.05
+      },
+      {
+        "week": "2020-09-25",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 251.96,
+        "fill": 251.84
+      },
+      {
+        "week": "2020-10-30",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 298.16,
+        "fill": 298.01
+      },
+      {
+        "week": "2021-03-05",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 299.29,
+        "fill": 299.14
+      },
+      {
+        "week": "2021-09-24",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 403.49,
+        "fill": 403.29
+      },
+      {
+        "week": "2021-10-01",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 348.73,
+        "fill": 348.55
+      },
+      {
+        "week": "2022-01-14",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 363.88,
+        "fill": 363.7
+      },
+      {
+        "week": "2022-01-21",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 415.23,
+        "fill": 415.02
+      },
+      {
+        "week": "2022-05-06",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 303.99,
+        "fill": 303.84
+      },
+      {
+        "week": "2022-09-16",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 279.37,
+        "fill": 279.23
+      },
+      {
+        "week": "2023-09-22",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 415.55,
+        "fill": 415.35
+      },
+      {
+        "week": "2023-09-29",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 346.82,
+        "fill": 346.65
+      },
+      {
+        "week": "2024-04-19",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 482.37,
+        "fill": 482.13
+      },
+      {
+        "week": "2024-04-19",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 408.78,
+        "fill": 408.58
+      },
+      {
+        "week": "2024-07-26",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 453.23,
+        "fill": 453.01
+      },
+      {
+        "week": "2024-08-02",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 516.32,
+        "fill": 516.07
+      },
+      {
+        "week": "2025-03-07",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 562.66,
+        "fill": 562.38
+      },
+      {
+        "week": "2025-03-07",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 489.5,
+        "fill": 489.26
+      },
+      {
+        "week": "2025-04-04",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 431.67,
+        "fill": 431.45
+      },
+      {
+        "week": "2025-11-21",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 583.45,
+        "fill": 583.15
+      },
+      {
+        "week": "2026-03-20",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 652.28,
+        "fill": 651.55
+      },
+      {
+        "week": "2026-03-20",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 579.25,
+        "fill": 578.96
+      },
+      {
+        "week": "2026-07-31",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 666.53,
+        "fill": 666.2
+      },
+      {
+        "week": "2026-10-30",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 687.1,
+        "fill": 686.75
+      }
+    ],
+    "etf": [
+      {
+        "week": "2007-03-02",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 97.74,
+        "fill": 97.69
+      },
+      {
+        "week": "2007-03-09",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 36.06,
+        "fill": 36.04
+      },
+      {
+        "week": "2007-07-27",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 102.85,
+        "fill": 102.8
+      },
+      {
+        "week": "2007-08-10",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 40.25,
+        "fill": 40.23
+      },
+      {
+        "week": "2007-11-16",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 42.41,
+        "fill": 42.39
+      },
+      {
+        "week": "2007-11-23",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 100.84,
+        "fill": 100.79
+      },
+      {
+        "week": "2008-01-11",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 40.25,
+        "fill": 40.23
+      },
+      {
+        "week": "2008-01-18",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 97.78,
+        "fill": 97.55
+      },
+      {
+        "week": "2008-06-27",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 92.68,
+        "fill": 92.63
+      },
+      {
+        "week": "2008-07-04",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 38.4,
+        "fill": 38.38
+      },
+      {
+        "week": "2008-09-05",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 36.85,
+        "fill": 36.83
+      },
+      {
+        "week": "2008-09-19",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 84.98,
+        "fill": 84.06
+      },
+      {
+        "week": "2008-10-03",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 31.52,
+        "fill": 31.51
+      },
+      {
+        "week": "2008-10-10",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 65.71,
+        "fill": 65.68
+      },
+      {
+        "week": "2009-02-27",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 55.89,
+        "fill": 55.86
+      },
+      {
+        "week": "2009-03-06",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 23.85,
+        "fill": 23.35
+      },
+      {
+        "week": "2010-01-29",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 37.34,
+        "fill": 37.33
+      },
+      {
+        "week": "2010-02-05",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 79.47,
+        "fill": 79.43
+      },
+      {
+        "week": "2010-05-07",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 85.24,
+        "fill": 85.2
+      },
+      {
+        "week": "2010-05-07",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 40.76,
+        "fill": 40.74
+      },
+      {
+        "week": "2011-03-18",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 97.21,
+        "fill": 96.04
+      },
+      {
+        "week": "2011-03-18",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 48.35,
+        "fill": 47.74
+      },
+      {
+        "week": "2011-06-10",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 97.46,
+        "fill": 97.41
+      },
+      {
+        "week": "2011-06-10",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 47.88,
+        "fill": 47.85
+      },
+      {
+        "week": "2011-08-05",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 96.16,
+        "fill": 96.11
+      },
+      {
+        "week": "2011-08-05",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 48.2,
+        "fill": 48.17
+      },
+      {
+        "week": "2012-05-11",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 56.36,
+        "fill": 56.33
+      },
+      {
+        "week": "2012-05-18",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 104.18,
+        "fill": 104.13
+      },
+      {
+        "week": "2012-10-26",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 58.12,
+        "fill": 58.09
+      },
+      {
+        "week": "2012-11-09",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 109.09,
+        "fill": 109.04
+      },
+      {
+        "week": "2013-06-21",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 126.04,
+        "fill": 125.98
+      },
+      {
+        "week": "2013-06-28",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 62.65,
+        "fill": 62.62
+      },
+      {
+        "week": "2014-02-07",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 142.48,
+        "fill": 142.41
+      },
+      {
+        "week": "2014-04-11",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 77.43,
+        "fill": 77.39
+      },
+      {
+        "week": "2014-10-03",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 157.7,
+        "fill": 157.62
+      },
+      {
+        "week": "2014-10-10",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 87.08,
+        "fill": 87.03
+      },
+      {
+        "week": "2015-08-21",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 168.23,
+        "fill": 167.69
+      },
+      {
+        "week": "2015-08-21",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 97.73,
+        "fill": 97.27
+      },
+      {
+        "week": "2016-01-08",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 162.99,
+        "fill": 162.91
+      },
+      {
+        "week": "2016-01-08",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 97.77,
+        "fill": 97.73
+      },
+      {
+        "week": "2016-07-01",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 168.88,
+        "fill": 168.79
+      },
+      {
+        "week": "2016-07-01",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 96.55,
+        "fill": 96.5
+      },
+      {
+        "week": "2016-11-04",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 178.59,
+        "fill": 178.5
+      },
+      {
+        "week": "2017-06-30",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 128.92,
+        "fill": 128.86
+      },
+      {
+        "week": "2018-02-02",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 242.4,
+        "fill": 242.28
+      },
+      {
+        "week": "2018-02-09",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 153.51,
+        "fill": 153.43
+      },
+      {
+        "week": "2018-03-23",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 226.7,
+        "fill": 226.59
+      },
+      {
+        "week": "2018-03-30",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 149.94,
+        "fill": 149.87
+      },
+      {
+        "week": "2018-10-12",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 249.26,
+        "fill": 249.13
+      },
+      {
+        "week": "2018-10-12",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 166.45,
+        "fill": 166.37
+      },
+      {
+        "week": "2018-12-14",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 229.84,
+        "fill": 229.73
+      },
+      {
+        "week": "2018-12-21",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 146.74,
+        "fill": 146.66
+      },
+      {
+        "week": "2019-05-17",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 171.32,
+        "fill": 171.23
+      },
+      {
+        "week": "2019-05-31",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 250.54,
+        "fill": 249.86
+      },
+      {
+        "week": "2019-08-09",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 256.25,
+        "fill": 256.12
+      },
+      {
+        "week": "2019-08-09",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 172.56,
+        "fill": 172.47
+      },
+      {
+        "week": "2020-02-28",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 292.79,
+        "fill": 292.65
+      },
+      {
+        "week": "2020-02-28",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 212.65,
+        "fill": 212.54
+      },
+      {
+        "week": "2020-09-25",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 295.2,
+        "fill": 295.05
+      },
+      {
+        "week": "2020-09-25",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 251.96,
+        "fill": 251.84
+      },
+      {
+        "week": "2020-10-30",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 298.16,
+        "fill": 298.01
+      },
+      {
+        "week": "2021-03-05",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 299.29,
+        "fill": 299.14
+      },
+      {
+        "week": "2021-09-24",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 403.49,
+        "fill": 403.29
+      },
+      {
+        "week": "2021-10-01",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 348.73,
+        "fill": 348.55
+      },
+      {
+        "week": "2022-01-14",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 363.88,
+        "fill": 363.7
+      },
+      {
+        "week": "2022-01-21",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 415.23,
+        "fill": 415.02
+      },
+      {
+        "week": "2022-05-06",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 385.22,
+        "fill": 385.03
+      },
+      {
+        "week": "2022-05-06",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 303.99,
+        "fill": 303.84
+      },
+      {
+        "week": "2022-06-17",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 345.11,
+        "fill": 344.94
+      },
+      {
+        "week": "2022-09-16",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 279.37,
+        "fill": 279.23
+      },
+      {
+        "week": "2022-09-23",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 360.79,
+        "fill": 360.61
+      },
+      {
+        "week": "2023-09-22",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 415.55,
+        "fill": 415.35
+      },
+      {
+        "week": "2023-09-29",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 346.82,
+        "fill": 346.65
+      },
+      {
+        "week": "2024-04-19",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 482.37,
+        "fill": 482.13
+      },
+      {
+        "week": "2024-04-19",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 408.78,
+        "fill": 408.58
+      },
+      {
+        "week": "2024-07-26",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 453.23,
+        "fill": 453.01
+      },
+      {
+        "week": "2024-08-02",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 516.32,
+        "fill": 516.07
+      },
+      {
+        "week": "2025-03-07",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 562.66,
+        "fill": 562.38
+      },
+      {
+        "week": "2025-03-07",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 489.5,
+        "fill": 489.26
+      },
+      {
+        "week": "2025-04-04",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 516.18,
+        "fill": 514.87
+      },
+      {
+        "week": "2025-04-04",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 431.67,
+        "fill": 431.45
+      },
+      {
+        "week": "2025-11-21",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 583.45,
+        "fill": 583.15
+      },
+      {
+        "week": "2026-03-20",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 654.36,
+        "fill": 651.55
+      },
+      {
+        "week": "2026-03-20",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 579.25,
+        "fill": 578.96
+      },
+      {
+        "week": "2026-07-31",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 666.53,
+        "fill": 666.2
+      },
+      {
+        "week": "2026-10-30",
+        "event": "stop",
+        "symbol": "QQQ",
+        "stop": 687.1,
+        "fill": 686.75
+      },
+      {
+        "week": "2026-11-06",
+        "event": "stop",
+        "symbol": "SPY",
+        "stop": 740.19,
+        "fill": 739.82
+      }
+    ]
+  },
+  "per_year": [
+    {
+      "year": 2007,
+      "strategy": 0.031838614596645165,
+      "spy": 0.06387239722383575,
+      "strategy_max_dd": -0.05649511539173202,
+      "spy_max_dd": -0.075766703022627,
+      "avg_exposure": 0.6664889833807137
+    },
+    {
+      "year": 2008,
+      "strategy": -0.11777433380946112,
+      "spy": -0.39265909888874895,
+      "strategy_max_dd": -0.13068730063291967,
+      "spy_max_dd": -0.4201647785698971,
+      "avg_exposure": 0.3329290971235045
+    },
+    {
+      "year": 2009,
+      "strategy": 0.1612407768513735,
+      "spy": 0.3240900978912078,
+      "strategy_max_dd": -0.029077348326228103,
+      "spy_max_dd": -0.2664361828408942,
+      "avg_exposure": 0.36360562927349577
+    },
+    {
+      "year": 2010,
+      "strategy": 0.08078840691656763,
+      "spy": 0.1443525740706677,
+      "strategy_max_dd": -0.07168724971618357,
+      "spy_max_dd": -0.14539913884004418,
+      "avg_exposure": 0.5238402836939431
+    },
+    {
+      "year": 2011,
+      "strategy": 0.00971926118630373,
+      "spy": 0.029440279108897682,
+      "strategy_max_dd": -0.08202423006875548,
+      "spy_max_dd": -0.17098920535928974,
+      "avg_exposure": 0.5314056199306313
+    },
+    {
+      "year": 2012,
+      "strategy": 0.059765854277473496,
+      "spy": 0.1173834526888744,
+      "strategy_max_dd": -0.05842641478274868,
+      "spy_max_dd": -0.08716667552973756,
+      "avg_exposure": 0.6285415115245634
+    },
+    {
+      "year": 2013,
+      "strategy": 0.23455652345154832,
+      "spy": 0.3431400343842177,
+      "strategy_max_dd": -0.04486341662567728,
+      "spy_max_dd": -0.05266425262935648,
+      "avg_exposure": 0.8030434349993845
+    },
+    {
+      "year": 2014,
+      "strategy": 0.10067766697025293,
+      "spy": 0.15455830975087692,
+      "strategy_max_dd": -0.04251054793268716,
+      "spy_max_dd": -0.06099326648136927,
+      "avg_exposure": 0.7928581693176514
+    },
+    {
+      "year": 2015,
+      "strategy": 0.023443884125860848,
+      "spy": 0.004165821634242617,
+      "strategy_max_dd": -0.06016830877038304,
+      "spy_max_dd": -0.11873105451892485,
+      "avg_exposure": 0.6654620578767643
+    },
+    {
+      "year": 2016,
+      "strategy": -0.00846435854093619,
+      "spy": 0.12209556810958522,
+      "strategy_max_dd": -0.05494371429365086,
+      "spy_max_dd": -0.0734199707887132,
+      "avg_exposure": 0.654301622938693
+    },
+    {
+      "year": 2017,
+      "strategy": 0.2440518903536697,
+      "spy": 0.21332720898703328,
+      "strategy_max_dd": -0.025676747952188328,
+      "spy_max_dd": -0.0215164738811503,
+      "avg_exposure": 0.9807692307692307
+    },
+    {
+      "year": 2018,
+      "strategy": 0.024660797365984255,
+      "spy": -0.05055129725106999,
+      "strategy_max_dd": -0.0723721845830334,
+      "spy_max_dd": -0.1768998044649942,
+      "avg_exposure": 0.6059517565768502
+    },
+    {
+      "year": 2019,
+      "strategy": 0.15867417991303245,
+      "spy": 0.31858222103825695,
+      "strategy_max_dd": -0.049810550937006814,
+      "spy_max_dd": -0.06200811825354169,
+      "avg_exposure": 0.5779593469652986
+    },
+    {
+      "year": 2020,
+      "strategy": 0.11880438223779244,
+      "spy": 0.1725717156926061,
+      "strategy_max_dd": -0.07792103678384554,
+      "spy_max_dd": -0.3179045522203724,
+      "avg_exposure": 0.41944336894046713
+    },
+    {
+      "year": 2021,
+      "strategy": 0.14774216101065907,
+      "spy": 0.29835104913929844,
+      "strategy_max_dd": -0.051153036900390636,
+      "spy_max_dd": -0.0404736009006762,
+      "avg_exposure": 0.6666007736804052
+    },
+    {
+      "year": 2022,
+      "strategy": -0.0703890491583129,
+      "spy": -0.1799164443056227,
+      "strategy_max_dd": -0.07065216228104398,
+      "spy_max_dd": -0.21058866293700573,
+      "avg_exposure": 0.34574219154008934
+    },
+    {
+      "year": 2023,
+      "strategy": 0.21260169564593112,
+      "spy": 0.24706978675909608,
+      "strategy_max_dd": -0.0741957549521437,
+      "spy_max_dd": -0.09267644417096477,
+      "avg_exposure": 0.5823652294366247
+    },
+    {
+      "year": 2024,
+      "strategy": 0.13226637777755235,
+      "spy": 0.26107884013715843,
+      "strategy_max_dd": -0.05497421098369526,
+      "spy_max_dd": -0.08965700908898999,
+      "avg_exposure": 0.6635662109328947
+    },
+    {
+      "year": 2025,
+      "strategy": 0.06890878255734956,
+      "spy": 0.18323822060892736,
+      "strategy_max_dd": -0.0961962706944881,
+      "spy_max_dd": -0.19679552377243592,
+      "avg_exposure": 0.5780632195768101
+    },
+    {
+      "year": 2026,
+      "strategy": 0.02424016155950226,
+      "spy": 0.033828998425133205,
+      "strategy_max_dd": -0.056644673627575304,
+      "spy_max_dd": -0.09436560808366579,
+      "avg_exposure": 0.5474437682590149
+    }
+  ],
+  "crisis": {
+    "gfc_2008": {
+      "strategy": {
+        "return": -0.15737983915965947,
+        "max_dd": -0.1738581396880564
+      },
+      "spy": {
+        "return": -0.4807950250342615,
+        "max_dd": -0.552346254216353
+      }
+    },
+    "euro_2010": {
+      "strategy": {
+        "return": -0.057367577726842534,
+        "max_dd": -0.07168724971618345
+      },
+      "spy": {
+        "return": -0.12500503303095878,
+        "max_dd": -0.14539913884004418
+      }
+    },
+    "us_downgrade_2011": {
+      "strategy": {
+        "return": -0.009753403677295824,
+        "max_dd": -0.044340299752681056
+      },
+      "spy": {
+        "return": -0.09758300704283218,
+        "max_dd": -0.15174811182944636
+      }
+    },
+    "china_oil_2015": {
+      "strategy": {
+        "return": -0.04321674064865533,
+        "max_dd": -0.08128772273336382
+      },
+      "spy": {
+        "return": -0.08665195512355273,
+        "max_dd": -0.11873105451892485
+      }
+    },
+    "q4_2018": {
+      "strategy": {
+        "return": -0.05880871468916782,
+        "max_dd": -0.07237218458303352
+      },
+      "spy": {
+        "return": -0.13295623900669695,
+        "max_dd": -0.17689980446499454
+      }
+    },
+    "covid_2020": {
+      "strategy": {
+        "return": -0.006158210587763113,
+        "max_dd": -0.051452405790074596
+      },
+      "spy": {
+        "return": -0.2169906289480521,
+        "max_dd": -0.3179045522203724
+      }
+    },
+    "bear_2022": {
+      "strategy": {
+        "return": -0.08825722468661445,
+        "max_dd": -0.07065216228104398
+      },
+      "spy": {
+        "return": -0.2269060151698653,
+        "max_dd": -0.21058866293700573
+      }
+    }
+  },
+  "ablations": {
+    "no_regime": {
+      "cagr": 0.0777173363470598,
+      "vol": 0.08987325937134696,
+      "sharpe": 0.7060481183562449,
+      "max_dd": -0.17385813968805675,
+      "worst_week": -0.05649511539173202,
+      "best_week": 0.04620590062854135,
+      "years": 20.0,
+      "calmar": 0.4470158054520965,
+      "avg_exposure": 0.5965992351064806,
+      "pct_weeks_invested": 0.9509615384615384,
+      "turnover_per_year": 3.258460104770198
+    },
+    "no_pullback": {
+      "cagr": 0.0777173363470598,
+      "vol": 0.08987325937134696,
+      "sharpe": 0.7060481183562449,
+      "max_dd": -0.17385813968805675,
+      "worst_week": -0.05649511539173202,
+      "best_week": 0.04620590062854135,
+      "years": 20.0,
+      "calmar": 0.4470158054520965,
+      "avg_exposure": 0.5965992351064806,
+      "pct_weeks_invested": 0.9509615384615384,
+      "turnover_per_year": 3.258460104770198
+    },
+    "no_rotation": {
+      "cagr": 0.0777173363470598,
+      "vol": 0.08987325937134696,
+      "sharpe": 0.7060481183562449,
+      "max_dd": -0.17385813968805675,
+      "worst_week": -0.05649511539173202,
+      "best_week": 0.04620590062854135,
+      "years": 20.0,
+      "calmar": 0.4470158054520965,
+      "avg_exposure": 0.5965992351064806,
+      "pct_weeks_invested": 0.9509615384615384,
+      "turnover_per_year": 3.258460104770198
+    },
+    "no_vol_cap": {
+      "cagr": 0.11764044387170158,
+      "vol": 0.14267380780591044,
+      "sharpe": 0.7428822104042522,
+      "max_dd": -0.39404106863945176,
+      "worst_week": -0.09198608525206353,
+      "best_week": 0.10749367294795853,
+      "years": 20.0,
+      "calmar": 0.29854868752105324,
+      "avg_exposure": 0.8586538461538461,
+      "pct_weeks_invested": 0.8894230769230769,
+      "turnover_per_year": 4.25
+    },
+    "no_stops": {
+      "cagr": 0.07794167096770033,
+      "vol": 0.10856170707393009,
+      "sharpe": 0.6040740132528672,
+      "max_dd": -0.21643476886223068,
+      "worst_week": -0.10512622726421528,
+      "best_week": 0.05743342797367501,
+      "years": 20.0,
+      "calmar": 0.3601162205935281,
+      "avg_exposure": 0.6502918721332431,
+      "pct_weeks_invested": 0.9875,
+      "turnover_per_year": 0.8271415745885126
+    },
+    "no_kill_switch": {
+      "cagr": 0.0777173363470598,
+      "vol": 0.08987325937134696,
+      "sharpe": 0.7060481183562449,
+      "max_dd": -0.17385813968805675,
+      "worst_week": -0.05649511539173202,
+      "best_week": 0.04620590062854135,
+      "years": 20.0,
+      "calmar": 0.4470158054520965,
+      "avg_exposure": 0.5965992351064806,
+      "pct_weeks_invested": 0.9509615384615384,
+      "turnover_per_year": 3.258460104770198
+    },
+    "no_band": {
+      "cagr": 0.07714643708946833,
+      "vol": 0.08918330026531508,
+      "sharpe": 0.7048467313627976,
+      "max_dd": -0.17291251539563224,
+      "worst_week": -0.05649511539173213,
+      "best_week": 0.04620590062854135,
+      "years": 20.0,
+      "calmar": 0.44615878100525885,
+      "avg_exposure": 0.5980017134136987,
+      "pct_weeks_invested": 0.9509615384615384,
+      "turnover_per_year": 3.675517816940625
+    }
+  },
+  "blend_modes": {},
+  "sensitivity": [
+    {
+      "param": "rebalance.band",
+      "base": 0.05,
+      "value": 0.04,
+      "sharpe": 0.7208446661176198,
+      "cagr": 0.07921949512928461,
+      "max_dd": -0.17772286341294663,
+      "sharpe_ratio_to_base": 1.0209568546062027
+    },
+    {
+      "param": "rebalance.band",
+      "base": 0.05,
+      "value": 0.06,
+      "sharpe": 0.7016083851367684,
+      "cagr": 0.07696050360364493,
+      "max_dd": -0.1755272636867311,
+      "sharpe_ratio_to_base": 0.9937118546115346
+    },
+    {
+      "param": "risk.vol_target_annual",
+      "base": 0.1,
+      "value": 0.08,
+      "sharpe": 0.7029796729643438,
+      "cagr": 0.06633330247662794,
+      "max_dd": -0.13865023425628065,
+      "sharpe_ratio_to_base": 0.9956540562716253
+    },
+    {
+      "param": "risk.vol_target_annual",
+      "base": 0.1,
+      "value": 0.12,
+      "sharpe": 0.7093357900614399,
+      "cagr": 0.08656840446140834,
+      "max_dd": -0.21534600553890237,
+      "sharpe_ratio_to_base": 1.0046564414233536
+    },
+    {
+      "param": "risk.vol_lookback_days",
+      "base": 63,
+      "value": 50,
+      "sharpe": 0.6969400756088449,
+      "cagr": 0.07718809494506429,
+      "max_dd": -0.17973362541589233,
+      "sharpe_ratio_to_base": 0.9870999688114678
+    },
+    {
+      "param": "risk.vol_lookback_days",
+      "base": 63,
+      "value": 76,
+      "sharpe": 0.6920459870557062,
+      "cagr": 0.07626022226478701,
+      "max_dd": -0.17843082419433665,
+      "sharpe_ratio_to_base": 0.9801683044873242
+    },
+    {
+      "param": "risk.stop_atr_mult",
+      "base": 2.5,
+      "value": 2.0,
+      "sharpe": 0.7249542970740823,
+      "cagr": 0.07668539714598133,
+      "max_dd": -0.14689106097393423,
+      "sharpe_ratio_to_base": 1.0267774649153558
+    },
+    {
+      "param": "risk.stop_atr_mult",
+      "base": 2.5,
+      "value": 3.0,
+      "sharpe": 0.6146769881799968,
+      "cagr": 0.07060083304112608,
+      "max_dd": -0.18408424739094253,
+      "sharpe_ratio_to_base": 0.8705879559753381
+    },
+    {
+      "param": "risk.atr_weeks",
+      "base": 14,
+      "value": 11,
+      "sharpe": 0.6992759005521492,
+      "cagr": 0.07758453043980107,
+      "max_dd": -0.1685113897291426,
+      "sharpe_ratio_to_base": 0.990408277243395
+    },
+    {
+      "param": "risk.atr_weeks",
+      "base": 14,
+      "value": 17,
+      "sharpe": 0.7360905342474382,
+      "cagr": 0.0805968700628199,
+      "max_dd": -0.17486063972077748,
+      "sharpe_ratio_to_base": 1.0425500969553396
+    },
+    {
+      "param": "risk.stop_cooldown_weeks",
+      "base": 2,
+      "value": 1,
+      "sharpe": 0.6989237176353156,
+      "cagr": 0.080176741210227,
+      "max_dd": -0.18090565463677266,
+      "sharpe_ratio_to_base": 0.9899094685819492
+    },
+    {
+      "param": "risk.stop_cooldown_weeks",
+      "base": 2,
+      "value": 3,
+      "sharpe": 0.5703671332551454,
+      "cagr": 0.06363501088718482,
+      "max_dd": -0.1615958457531722,
+      "sharpe_ratio_to_base": 0.8078303991277829
+    },
+    {
+      "param": "risk.kill_switch.max_drawdown",
+      "base": -0.2,
+      "value": -0.16,
+      "sharpe": 0.6887353065742455,
+      "cagr": 0.07555624362212998,
+      "max_dd": -0.1753766219911046,
+      "sharpe_ratio_to_base": 0.9754792749504022
+    },
+    {
+      "param": "risk.kill_switch.max_drawdown",
+      "base": -0.2,
+      "value": -0.24,
+      "sharpe": 0.7060481183562449,
+      "cagr": 0.0777173363470598,
+      "max_dd": -0.17385813968805675,
+      "sharpe_ratio_to_base": 1.0
+    },
+    {
+      "param": "risk.kill_switch.ma_weeks",
+      "base": 40,
+      "value": 32,
+      "sharpe": 0.7060481183562449,
+      "cagr": 0.0777173363470598,
+      "max_dd": -0.17385813968805675,
+      "sharpe_ratio_to_base": 1.0
+    },
+    {
+      "param": "risk.kill_switch.ma_weeks",
+      "base": 40,
+      "value": 48,
+      "sharpe": 0.7060481183562449,
+      "cagr": 0.0777173363470598,
+      "max_dd": -0.17385813968805675,
+      "sharpe_ratio_to_base": 1.0
+    }
+  ],
+  "cost_stress": {
+    "x2": {
+      "cagr": 0.07675761706159201,
+      "vol": 0.08984082722943253,
+      "sharpe": 0.6963419251059773,
+      "max_dd": -0.17467334126948142,
+      "worst_week": -0.05649511539173213,
+      "best_week": 0.04581479877313144,
+      "years": 20.0,
+      "calmar": 0.4394352137752514,
+      "avg_exposure": 0.5965992351064806,
+      "pct_weeks_invested": 0.9509615384615384,
+      "turnover_per_year": 3.258460104770198
+    },
+    "x3": {
+      "cagr": 0.07579859258932409,
+      "vol": 0.08980989225265658,
+      "sharpe": 0.6866173265980199,
+      "max_dd": -0.17548782574231303,
+      "worst_week": -0.05649511539173213,
+      "best_week": 0.04542369691772152,
+      "years": 20.0,
+      "calmar": 0.43193077507625527,
+      "avg_exposure": 0.5965992351064806,
+      "pct_weeks_invested": 0.9509615384615384,
+      "turnover_per_year": 3.258460104770198
+    }
+  },
+  "random_timing": {
+    "runs": 200,
+    "scrambled": "exposure",
+    "strategy_sharpe": 0.7060481183562449,
+    "strategy_sharpe_reconstructed": 0.6033565995849909,
+    "random_sharpe_p50": 0.5708661653575221,
+    "random_sharpe_p90": 0.6911137416447448,
+    "percentile_of_strategy": 92.5,
+    "percentile_reconstructed": 66.5
+  },
+  "monte_carlo": {
+    "paths": 5000,
+    "block_weeks": 8,
+    "max_dd_p50": -0.16509736935252484,
+    "max_dd_p95_worst": -0.25662408740298603,
+    "max_dd_p99_worst": -0.3190154060185725,
+    "cagr_p5": 0.04657715424220236,
+    "cagr_p50": 0.07851952579809196,
+    "cagr_p95": 0.11188248687833355
+  },
+  "checklist": [
+    {
+      "check": "sharpe",
+      "value": 0.706,
+      "rule": ">= 0.6",
+      "pass": true
+    },
+    {
+      "check": "max_dd vs SPY",
+      "value": 0.3148,
+      "rule": "<= 0.5 of SPY's",
+      "pass": true
+    },
+    {
+      "check": "sensitivity worst sharpe ratio",
+      "value": 0.8078,
+      "rule": ">= 0.7",
+      "pass": true
+    },
+    {
+      "check": "sharpe at 2x costs",
+      "value": 0.6963,
+      "rule": ">= 0.5",
+      "pass": true
+    },
+    {
+      "check": "random-timing percentile",
+      "value": 92.5,
+      "rule": ">= 90",
+      "pass": true
+    },
+    {
+      "check": "MC 95% worst max_dd",
+      "value": -0.2566,
+      "rule": ">= -0.25",
+      "pass": false
+    }
+  ],
+  "verdict": "FAIL",
+  "holdout": {
+    "start": "2023-01-06",
+    "end": "2026-12-11",
+    "strategy": {
+      "cagr": 0.10836280038768664,
+      "vol": 0.09033489189514077,
+      "sharpe": 0.7012865534944892,
+      "max_dd": -0.09619627069448844,
+      "worst_week": -0.04168166533876261,
+      "best_week": 0.04116753555644781,
+      "years": 4.0,
+      "calmar": 1.1264761056261539,
+      "avg_exposure": 0.593300537525048,
+      "pct_weeks_invested": 0.9466019417475728,
+      "turnover_per_year": 3.0752175551034244
+    },
+    "spy_buy_hold": {
+      "cagr": 0.1795820843945739,
+      "vol": 0.1544091788149448,
+      "sharpe": 0.8653556797371251,
+      "max_dd": -0.19679552377243592,
+      "worst_week": -0.11028866319291564,
+      "best_week": 0.1121444311993518,
+      "years": 4.0,
+      "calmar": 0.9125313470149518,
+      "avg_exposure": 1.0,
+      "pct_weeks_invested": 1.0
+    },
+    "spy_matched_exposure": {
+      "cagr": 0.1259969105665737,
+      "vol": 0.09162350046886998,
+      "sharpe": 0.8653556797371248,
+      "max_dd": -0.11796633465422679,
+      "worst_week": -0.06511467265435361,
+      "best_week": 0.06685950891415784,
+      "years": 4.0,
+      "calmar": 1.0680751498797132,
+      "avg_exposure": 0.5933005375250479,
+      "pct_weeks_invested": 1.0
+    },
+    "cash_cagr": 0.04467245562983857,
+    "checklist": [
+      {
+        "check": "holdout max_dd",
+        "value": -0.0962,
+        "rule": ">= -0.25",
+        "pass": true
+      },
+      {
+        "check": "holdout sharpe",
+        "value": 0.7013,
+        "rule": ">= 0.36",
+        "pass": true
+      },
+      {
+        "check": "holdout cagr vs cash",
+        "value": 0.0637,
+        "rule": "> 0",
+        "pass": true
+      }
+    ],
+    "verdict": "PASS",
+    "per_year": [
+      {
+        "year": 2023,
+        "strategy": 0.21260169564593112,
+        "spy": 0.24706978675909608,
+        "strategy_max_dd": -0.0741957549521437,
+        "spy_max_dd": -0.09267644417096477,
+        "avg_exposure": 0.5823652294366247
+      },
+      {
+        "year": 2024,
+        "strategy": 0.13226637777755235,
+        "spy": 0.26107884013715843,
+        "strategy_max_dd": -0.05497421098369526,
+        "spy_max_dd": -0.08965700908898999,
+        "avg_exposure": 0.6635662109328947
+      },
+      {
+        "year": 2025,
+        "strategy": 0.06890878255734956,
+        "spy": 0.18323822060892736,
+        "strategy_max_dd": -0.0961962706944881,
+        "spy_max_dd": -0.19679552377243592,
+        "avg_exposure": 0.5780632195768101
+      },
+      {
+        "year": 2026,
+        "strategy": 0.02424016155950226,
+        "spy": 0.033828998425133205,
+        "strategy_max_dd": -0.056644673627575304,
+        "spy_max_dd": -0.09436560808366579,
+        "avg_exposure": 0.5474437682590149
+      }
+    ]
+  }
+}
