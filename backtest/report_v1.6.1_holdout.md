@@ -6,14 +6,14 @@ Period 2007-01-12 to 2026-12-11; holdout included: True
 | Check | Value | Rule | Pass |
 |---|---|---|---|
 | holdout max_dd | -0.0962 | >= -0.25 | yes |
-| holdout sharpe | 0.7013 | >= 0.36 | yes |
-| holdout cagr vs cash | 0.0637 | > 0 | yes |
+| holdout sharpe | 0.6922 | >= 0.36 | yes |
+| holdout cagr vs cash | 0.0628 | > 0 | yes |
 
 | Holdout | CAGR | Vol | Sharpe | Max DD | Avg exposure |
 |---|---|---|---|---|---|
-| strategy | 10.8% | 9.0% | 0.70 | -9.6% | 59.3% |
-| spy_buy_hold | 18.0% | 15.4% | 0.87 | -19.7% | 100.0% |
-| spy_matched_exposure | 12.6% | 9.2% | 0.87 | -11.8% | 59.3% |
+| strategy | 10.8% | 9.0% | 0.69 | -9.6% | 59.3% |
+| spy_buy_hold | 17.9% | 15.5% | 0.86 | -19.7% | 100.0% |
+| spy_matched_exposure | 12.6% | 9.2% | 0.86 | -11.8% | 59.3% |
 
 Cash (T-bill) CAGR over holdout: 4.5%
 
@@ -22,7 +22,7 @@ Cash (T-bill) CAGR over holdout: 4.5%
 | 2023 | 21.3% | 24.7% | -7.4% | -9.3% | 58.2% |
 | 2024 | 13.2% | 26.1% | -5.5% | -9.0% | 66.4% |
 | 2025 | 6.9% | 18.3% | -9.6% | -19.7% | 57.8% |
-| 2026 | 2.4% | 3.4% | -5.7% | -9.4% | 54.7% |
+| 2026 | 2.1% | 3.1% | -6.0% | -9.7% | 54.7% |
 
 The sections below cover the FULL period (development + holdout).
 
@@ -30,10 +30,10 @@ The sections below cover the FULL period (development + holdout).
 
 | Check | Value | Rule | Pass |
 |---|---|---|---|
-| sharpe | 0.706 | >= 0.6 | yes |
+| sharpe | 0.7042 | >= 0.6 | yes |
 | max_dd vs SPY | 0.3148 | <= 0.5 of SPY's | yes |
-| sensitivity worst sharpe ratio | 0.8078 | >= 0.7 | yes |
-| sharpe at 2x costs | 0.6963 | >= 0.5 | yes |
+| sensitivity worst sharpe ratio | 0.8071 | >= 0.7 | yes |
+| sharpe at 2x costs | 0.6945 | >= 0.5 | yes |
 | random-timing percentile | 92.5 | >= 90 | yes |
 | MC 95% worst max_dd | -0.2566 | >= -0.25 | NO |
 
@@ -44,21 +44,21 @@ spy_matched_exposure = SPY at the strategy's average exposure, rest in T-bills (
 | | CAGR | Vol | Sharpe | Max DD | Calmar | Avg exposure | Turnover/yr |
 |---|---|---|---|---|---|---|---|
 | mes | 7.2% | 8.2% | 0.70 | -16.2% | 0.45 | 53.5% | 3.33 |
-| etf | 7.8% | 9.0% | 0.71 | -17.4% | 0.45 | 59.7% | 3.26 |
-| spy_buy_hold | 10.4% | 18.0% | 0.55 | -55.2% | 0.19 | 100.0% | n/a |
+| etf | 7.8% | 9.0% | 0.70 | -17.4% | 0.45 | 59.7% | 3.26 |
+| spy_buy_hold | 10.3% | 18.0% | 0.55 | -55.2% | 0.19 | 100.0% | n/a |
 | spy_matched_exposure | 7.1% | 10.7% | 0.55 | -36.4% | 0.20 | 59.7% | n/a |
 
 ## Ablations (ETF variant; each removes one component)
 
 | Removed | CAGR | Sharpe | Max DD |
 |---|---|---|---|
-| (none, full system) | 7.8% | 0.71 | -17.4% |
-| no_regime | 7.8% | 0.71 | -17.4% |
-| no_pullback | 7.8% | 0.71 | -17.4% |
-| no_rotation | 7.8% | 0.71 | -17.4% |
-| no_vol_cap | 11.8% | 0.74 | -39.4% |
+| (none, full system) | 7.8% | 0.70 | -17.4% |
+| no_regime | 7.8% | 0.70 | -17.4% |
+| no_pullback | 7.8% | 0.70 | -17.4% |
+| no_rotation | 7.8% | 0.70 | -17.4% |
+| no_vol_cap | 11.7% | 0.74 | -39.4% |
 | no_stops | 7.8% | 0.60 | -21.6% |
-| no_kill_switch | 7.8% | 0.71 | -17.4% |
+| no_kill_switch | 7.8% | 0.70 | -17.4% |
 | no_band | 7.7% | 0.70 | -17.3% |
 
 ## Crisis windows
@@ -96,7 +96,7 @@ spy_matched_exposure = SPY at the strategy's average exposure, rest in T-bills (
 | 2023 | 21.3% | 24.7% | -7.4% | -9.3% | 58.2% |
 | 2024 | 13.2% | 26.1% | -5.5% | -9.0% | 66.4% |
 | 2025 | 6.9% | 18.3% | -9.6% | -19.7% | 57.8% |
-| 2026 | 2.4% | 3.4% | -5.7% | -9.4% | 54.7% |
+| 2026 | 2.1% | 3.1% | -6.0% | -9.7% | 54.7% |
 
 ## Sensitivity (+-20%)
 
@@ -111,22 +111,22 @@ spy_matched_exposure = SPY at the strategy's average exposure, rest in T-bills (
 | risk.stop_atr_mult | 2.0 | 0.72 | 1.03 | -14.7% |
 | risk.stop_atr_mult | 3.0 | 0.61 | 0.87 | -18.4% |
 | risk.atr_weeks | 11 | 0.70 | 0.99 | -16.9% |
-| risk.atr_weeks | 17 | 0.74 | 1.04 | -17.5% |
+| risk.atr_weeks | 17 | 0.73 | 1.04 | -17.5% |
 | risk.stop_cooldown_weeks | 1 | 0.70 | 0.99 | -18.1% |
 | risk.stop_cooldown_weeks | 3 | 0.57 | 0.81 | -16.2% |
 | risk.kill_switch.max_drawdown | -0.16 | 0.69 | 0.98 | -17.5% |
-| risk.kill_switch.max_drawdown | -0.24 | 0.71 | 1.00 | -17.4% |
-| risk.kill_switch.ma_weeks | 32 | 0.71 | 1.00 | -17.4% |
-| risk.kill_switch.ma_weeks | 48 | 0.71 | 1.00 | -17.4% |
+| risk.kill_switch.max_drawdown | -0.24 | 0.70 | 1.00 | -17.4% |
+| risk.kill_switch.ma_weeks | 32 | 0.70 | 1.00 | -17.4% |
+| risk.kill_switch.ma_weeks | 48 | 0.70 | 1.00 | -17.4% |
 
 ## Cost stress
 
-- costs x2: CAGR 7.7%, Sharpe 0.70
-- costs x3: CAGR 7.6%, Sharpe 0.69
+- costs x2: CAGR 7.7%, Sharpe 0.69
+- costs x3: CAGR 7.6%, Sharpe 0.68
 
 ## Random-timing benchmark
 
-200 runs with exposure timing scrambled. Strategy Sharpe 0.71; random median 0.57, 90th pct 0.69. Strategy beats 92% of random runs. Reconstructed from weights without stop fills: Sharpe 0.60, beats 66%.
+200 runs with exposure timing scrambled. Strategy Sharpe 0.70; random median 0.57, 90th pct 0.69. Strategy beats 92% of random runs. Reconstructed from weights without stop fills: Sharpe 0.60, beats 66%.
 
 ## Monte Carlo (block bootstrap of weekly returns)
 

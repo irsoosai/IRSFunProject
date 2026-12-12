@@ -1,9 +1,9 @@
 {
-  "tag": "v1.6.0",
-  "params_version": "1.6.0",
-  "holdout": false,
-  "report_json": "report_v1.6.0.json",
-  "report_md": "report_v1.6.0.md",
-  "equity_csv": "equity_v1.6.0.csv",
+  "tag": "v1.6.1_holdout",
+  "params_version": "1.6.1",
+  "holdout": true,
+  "report_json": "report_v1.6.1_holdout.json",
+  "report_md": "report_v1.6.1_holdout.md",
+  "equity_csv": "equity_v1.6.1_holdout.csv",
   "holdout_start": "2023-01-01"
 }

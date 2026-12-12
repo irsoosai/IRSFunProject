@@ -1,40 +1,40 @@
 {
-  "fetched_utc": "2026-12-12T01:10:12+00:00",
+  "fetched_utc": "2026-12-12T01:12:06+00:00",
   "files": {
     "SPY": {
       "source": "yahoo",
       "rows": 5268,
       "first": "2006-01-03",
       "last": "2026-12-10",
-      "sha256": "31d7f5a34fd1c3a16bebb56b9406821ad6f39bd42e07934436bf019eed242a88"
+      "sha256": "97221e7ee33d9b80f2be6c11ded440da984386b62962cd82ffb51278be8c6185"
     },
     "QQQ": {
       "source": "yahoo",
       "rows": 5268,
       "first": "2006-01-03",
       "last": "2026-12-10",
-      "sha256": "629872a640f9b457c96e6152f45560f00201a5788626cd784fb3c6d5f5233755"
+      "sha256": "ab0ce107f731b307a90482910e05346708867ab2e65f6ef9787d998184186391"
     },
     "HYG": {
       "source": "yahoo",
       "rows": 4950,
       "first": "2007-04-11",
       "last": "2026-12-10",
-      "sha256": "d49635f5f91a5cc0fcc18917514c1758312faa4bde66a852a31142da3a189cb1"
+      "sha256": "a02f944c5002edf50f678a0eee450b88286c218afb89769463ddb9bdf511f73c"
     },
     "IEF": {
       "source": "yahoo",
       "rows": 5268,
       "first": "2006-01-03",
       "last": "2026-12-10",
-      "sha256": "c143c9f99b9798119296088e014179c25ffc74212b9fecfb658ec526bceaf39a"
+      "sha256": "b790c2bcf3cca6658cbca6c74e59671dee8bde6445a090957e6f34047e7fdbcc"
     },
     "RSP": {
       "source": "yahoo",
       "rows": 5268,
       "first": "2006-01-03",
       "last": "2026-12-10",
-      "sha256": "78428269aef92206d73eb96ebdeddb4fb66805654d267defb2b4c9fc159258c0"
+      "sha256": "2d8e2995197baafbc1f5b37ebf1ec3d40aaaf741816df4370f5a2e86683d7c0b"
     },
     "VIX": {
       "source": "cboe",
