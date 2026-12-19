@@ -1,68 +1,68 @@
 {
-  "fetched_utc": "2026-12-12T01:14:18+00:00",
+  "fetched_utc": "2026-12-19T02:27:50+00:00",
   "files": {
     "SPY": {
       "source": "yahoo",
-      "rows": 5268,
+      "rows": 5273,
       "first": "2006-01-03",
-      "last": "2026-12-10",
-      "sha256": "d919f1268337267810ac67b39b31cf71765850eb7c4d53f087efdd48fce91ac9"
+      "last": "2026-12-17",
+      "sha256": "43dde883b73d0c91385117006184176929cabc17c9ac527ff4e1842f1f26f983"
     },
     "QQQ": {
       "source": "yahoo",
-      "rows": 5268,
+      "rows": 5273,
       "first": "2006-01-03",
-      "last": "2026-12-10",
-      "sha256": "90d87f6e411c07291447c4f1fd83e45dbecdb466210cc6036b76d6d189514be7"
+      "last": "2026-12-17",
+      "sha256": "d619a4a63cd56ff272c63a5c161a1bca9b6376b1e8ee885c92b93ee02c1d6a5e"
     },
     "HYG": {
       "source": "yahoo",
-      "rows": 4950,
+      "rows": 4955,
       "first": "2007-04-11",
-      "last": "2026-12-10",
-      "sha256": "591478b0d0ca99e84efbdcf4720db217e02d6624a984b7c88d70500aae567958"
+      "last": "2026-12-17",
+      "sha256": "01e0062870784b010141669ed487679d8e2bbaa2f9b2467926a0b2447b6ab997"
     },
     "IEF": {
       "source": "yahoo",
-      "rows": 5268,
+      "rows": 5273,
       "first": "2006-01-03",
-      "last": "2026-12-10",
-      "sha256": "ead0b4ff6b0cc4f37a30d42ca2f177b272cb506cb49aa524c792e6e43c7695e2"
+      "last": "2026-12-17",
+      "sha256": "cd7dfb331cd37b051813f248a989736ccb5e7ef4e6f285d22e942ca9e53e614f"
     },
     "RSP": {
       "source": "yahoo",
-      "rows": 5268,
+      "rows": 5273,
       "first": "2006-01-03",
-      "last": "2026-12-10",
-      "sha256": "4ba19f9d280bdbd04c48e6bce65b4cb6283e592f2417935acbc558000fff41bd"
+      "last": "2026-12-17",
+      "sha256": "10e0db554c9c961b24fd2d1f66e7e52b6725453d4d358e607d75ba9e0221eab2"
     },
     "VIX": {
       "source": "cboe",
-      "rows": 5302,
+      "rows": 5308,
       "first": "2006-01-03",
-      "last": "2026-12-10",
-      "sha256": "0eae766755cf5f0c6aff7d666e26876547b8c0413e99b1735d3d7ca32669d15a"
+      "last": "2026-12-18",
+      "sha256": "d97a8c47c5fd80bc716e441d7ab7d270baf8d33e86c589d9c8b6bf4530eafb93"
     },
     "VIX3M": {
       "source": "cboe",
-      "rows": 4335,
+      "rows": 4340,
       "first": "2009-09-18",
-      "last": "2026-12-11",
-      "sha256": "a1eaa2eb9fc6aa82ae453dd9d4c72a6e97ef6e184f33a8ad4a7e2949eda0c278"
+      "last": "2026-12-18",
+      "sha256": "302fc75a58286d64c1f9f0e955ff6202d2f4d7639f97d074788ef388e19dd3e2"
     },
     "NFCI": {
       "source": "fred",
-      "rows": 1092,
+      "rows": 1093,
       "first": "2006-01-06",
-      "last": "2026-12-04",
-      "sha256": "892aed8f451646b4892082d5bae95d9d89423103ef5e10f1d35572868c111996"
+      "last": "2026-12-11",
+      "sha256": "9a786246aeddacea18d521e1fbf17d99e42e167314a106e98d9c6698ca56f8ef"
     },
     "DTB3": {
       "source": "fred",
-      "rows": 5239,
+      "rows": 5244,
       "first": "2006-01-03",
-      "last": "2026-12-10",
-      "sha256": "5e5a39ef70479a343b8347f71ae8835b53ae2cdfa811c4bab6e06d36b24f72f8"
+      "last": "2026-12-17",
+      "sha256": "ec7f9ea4f7c5309665ac0aacda39f051438e2858cc68f5c420318eed0228cd2c"
     }
   },
   "errors": {}

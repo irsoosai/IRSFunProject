@@ -1,23 +1,23 @@
 {
   "params_version": "1.6.1",
-  "week": "2026-12-11",
-  "score": -1,
+  "week": "2026-12-18",
+  "score": 1,
   "regime": "neutral",
   "exposure_cap": 1.0,
   "votes": {
     "trend": 0,
-    "vol_structure": -1,
+    "vol_structure": 1,
     "credit": -1,
     "fin_conditions": 0,
     "breadth": 1
   },
   "factors_missing": 0,
   "inputs": {
-    "vix_term": 1.082989,
-    "credit": 0.829873,
-    "breadth": 0.301706,
-    "spy": 703.5,
-    "nfci": -0.422
+    "vix_term": 0.857072,
+    "credit": 0.836459,
+    "breadth": 0.295589,
+    "spy": 719.140015,
+    "nfci": -0.433
   },
   "signals": {
     "SPY": {
@@ -35,7 +35,7 @@
       "target_pre_vol": 0.5
     }
   },
-  "qqq_spy_13wk_roc": -0.04,
+  "qqq_spy_13wk_roc": -0.0192,
   "next_week": {
     "mes": {
       "orders": {
@@ -43,31 +43,31 @@
         "positions": {
           "MES": {
             "contracts": 0,
-            "contract_notional": 35175.0
+            "contract_notional": 35957.0
           },
           "QQQ": {
-            "shares": 31,
-            "price": 632.6
+            "shares": 29,
+            "price": 667.39
           }
         },
         "effective_weight": {
           "SPY": 0.0,
-          "QQQ": 0.19610599255999997
+          "QQQ": 0.19354310435
         },
-        "cash_weight": 0.8038940074400001,
+        "cash_weight": 0.80645689565,
         "mes_margin_usd": 0,
-        "free_cash_usd": 80389.4,
+        "free_cash_usd": 80645.69,
         "stops_for_held": {
           "QQQ": 600.01
         },
         "stop_distance_for_new_entries": {
-          "SPY": 61.36,
-          "QQQ": 87.14
+          "SPY": 64.74,
+          "QQQ": 91.84
         }
       },
-      "vol_scale": 0.3797,
-      "model_equity": 401738.51,
-      "model_drawdown": -0.0449,
+      "vol_scale": 0.3611,
+      "model_equity": 406323.17,
+      "model_drawdown": -0.034,
       "kill_switch_active": false,
       "review_required": false,
       "cooldown_weeks_left": {
@@ -121,32 +121,32 @@
         "variant": "etf",
         "positions": {
           "SPY": {
-            "shares": 32,
-            "price": 703.5
+            "shares": 31,
+            "price": 719.14
           },
           "QQQ": {
-            "shares": 31,
-            "price": 632.6
+            "shares": 29,
+            "price": 667.39
           }
         },
         "effective_weight": {
-          "SPY": 0.22512,
-          "QQQ": 0.19610599255999997
+          "SPY": 0.22293340464999997,
+          "QQQ": 0.19354310435
         },
-        "mes_equivalent_contracts": 0.65,
-        "cash_weight": 0.5787740074400001,
+        "mes_equivalent_contracts": 0.64,
+        "cash_weight": 0.583523491,
         "stops_for_held": {
           "SPY": 669.74,
           "QQQ": 600.01
         },
         "stop_distance_for_new_entries": {
-          "SPY": 61.36,
-          "QQQ": 87.14
+          "SPY": 64.74,
+          "QQQ": 91.84
         }
       },
-      "vol_scale": 0.3797,
-      "model_equity": 445428.5,
-      "model_drawdown": -0.0595,
+      "vol_scale": 0.3611,
+      "model_equity": 452694.37,
+      "model_drawdown": -0.0442,
       "kill_switch_active": false,
       "review_required": false,
       "cooldown_weeks_left": {
