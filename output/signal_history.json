@@ -84,5 +84,48 @@
    "vol_scale": 0.3611,
    "kill_switch_active": false
   }
+ },
+ {
+  "week": "2026-12-25",
+  "params_version": "1.6.1",
+  "regime": "risk_on",
+  "score": 2,
+  "spy_close": 740.22998,
+  "mes": {
+   "weights": {
+    "SPY": 0.0,
+    "QQQ": 0.1974
+   },
+   "positions": {
+    "MES": {
+     "contracts": 0,
+     "contract_notional": 37011.5
+    },
+    "QQQ": {
+     "shares": 29,
+     "price": 680.84
+    }
+   },
+   "vol_scale": 0.3622,
+   "kill_switch_active": false
+  },
+  "etf": {
+   "weights": {
+    "SPY": 0.2221,
+    "QQQ": 0.1974
+   },
+   "positions": {
+    "SPY": {
+     "shares": 30,
+     "price": 740.23
+    },
+    "QQQ": {
+     "shares": 29,
+     "price": 680.84
+    }
+   },
+   "vol_scale": 0.3622,
+   "kill_switch_active": false
+  }
  }
 ]
